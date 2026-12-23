@@ -50,10 +50,56 @@ header{display:flex;align-items:center;justify-content:space-between;gap:14px;pa
 footer{text-align:center;color:#6b7290;font-size:13.5px;margin-top:42px;line-height:1.8}
 @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @media(max-width:560px){.nav{display:none}.card p{min-height:0}.btn{flex:1;text-align:center}}
+
+/* === Zix motion upgrade === */
+body{background:radial-gradient(1200px 700px at 50% -10%,#141736,#07080f 60%)}
+.aurora{position:fixed;inset:-20%;pointer-events:none;z-index:0;filter:blur(60px);opacity:.75}
+.aurora i{position:absolute;border-radius:50%;mix-blend-mode:screen}
+.aurora i:nth-child(1){width:55vw;height:55vw;right:-10vw;top:-18vw;background:radial-gradient(circle,rgba(124,92,255,.55),transparent 65%);animation:drift1 16s ease-in-out infinite alternate}
+.aurora i:nth-child(2){width:48vw;height:48vw;left:-14vw;top:8vh;background:radial-gradient(circle,rgba(34,211,238,.42),transparent 65%);animation:drift2 20s ease-in-out infinite alternate}
+.aurora i:nth-child(3){width:52vw;height:52vw;left:24vw;bottom:-30vw;background:radial-gradient(circle,rgba(244,114,182,.38),transparent 65%);animation:drift1 24s ease-in-out infinite alternate-reverse}
+@keyframes drift1{to{transform:translate(-9vw,7vh) scale(1.18) rotate(24deg)}}
+@keyframes drift2{to{transform:translate(10vw,10vh) scale(1.12) rotate(-20deg)}}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+.waves{position:fixed;left:0;right:0;bottom:-6px;z-index:0;pointer-events:none;opacity:.5}
+.waves svg{display:block;width:200%;height:110px;animation:waveMove 14s linear infinite}
+.waves .w2{animation-duration:22s;animation-direction:reverse;opacity:.55;margin-top:-78px}
+@keyframes waveMove{to{transform:translateX(50%)}}
+.wrap{z-index:1}
+.logo img{animation:floaty 4.5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+.hero h1 em{background:linear-gradient(90deg,#22d3ee,#7c5cff,#f472b6,#22d3ee);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradMove 5s linear infinite}
+@keyframes gradMove{to{background-position:300% 0}}
+.badge{animation:pulseGlow 3s ease-in-out infinite}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 rgba(124,92,255,0)}50%{box-shadow:0 0 26px rgba(124,92,255,.45)}}
+.card{position:relative;overflow:hidden;transform-style:preserve-3d;will-change:transform;opacity:0;translate:0 26px;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.8,.25,1.2),border-color .25s,box-shadow .35s}
+.card.in{opacity:1;translate:0 0}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.14),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::before{opacity:1}
+.card:hover{box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 34px rgba(124,92,255,.22)}
+.card .icon{animation:floaty 5s ease-in-out infinite}
+.card:nth-child(2) .icon{animation-delay:.7s}.card:nth-child(3) .icon{animation-delay:1.3s}.card:nth-child(4) .icon{animation-delay:1.9s}.card:nth-child(5) .icon{animation-delay:2.5s}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .55s ease}
+.btn:hover::after{left:120%}
+.btn.main{background:linear-gradient(90deg,#7c5cff,#5b8cff,#22d3ee,#7c5cff);background-size:280% 100%;animation:gradMove 6s linear infinite}
+.btn:hover{transform:translateY(-2px)}
+.tag{transition:transform .2s,background .2s}.tag:hover{transform:translateY(-2px) scale(1.05);background:rgba(124,92,255,.25)}
+.community{position:relative;overflow:hidden}
+.community::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgba(124,92,255,.18),transparent,rgba(34,211,238,.16),transparent);animation:spin 12s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.community>*{position:relative}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;translate:none}}
 </style>
 </head>
 <body>
 <div class="glow"></div>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="waves" aria-hidden="true">
+<svg viewBox="0 0 1440 110" preserveAspectRatio="none"><path d="M0,60 C240,110 480,10 720,60 C960,110 1200,10 1440,60 L1440,110 L0,110 Z" fill="rgba(124,92,255,.20)"/></svg>
+<svg class="w2" viewBox="0 0 1440 110" preserveAspectRatio="none"><path d="M0,70 C240,20 480,110 720,70 C960,20 1200,110 1440,70 L1440,110 L0,110 Z" fill="rgba(34,211,238,.16)"/></svg>
+</div>
 <div class="wrap">
 <header>
   <div class="logo"><img src="assets/zixgram.png" alt="Zix"><span>Zix Apps</span></div>
@@ -129,5 +175,44 @@ footer{text-align:center;color:#6b7290;font-size:13.5px;margin-top:42px;line-hei
 
 <footer>צוות Zix 🤖🚀<br>2ixgram היא אפליקציה עצמאית ואינה קשורה לטלגרם.</footer>
 </div>
+
+<script>
+(function(){
+ var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ // scroll reveal
+ var cards=document.querySelectorAll('.card,.community');
+ if('IntersectionObserver' in window && !reduced){
+   var io=new IntersectionObserver(function(es){es.forEach(function(e,i){if(e.isIntersecting){setTimeout(function(){e.target.classList.add('in')},i*90);io.unobserve(e.target)}})},{threshold:.12});
+   cards.forEach(function(c){io.observe(c)});
+ } else cards.forEach(function(c){c.classList.add('in')});
+ // card tilt + glow follows pointer (desktop only)
+ if(matchMedia('(hover:hover)').matches && !reduced){
+   document.querySelectorAll('.card').forEach(function(card){
+     card.addEventListener('pointermove',function(ev){
+       var r=card.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;
+       card.style.setProperty('--mx',(x*100)+'%');card.style.setProperty('--my',(y*100)+'%');
+       card.style.transform='perspective(900px) rotateX('+((.5-y)*7)+'deg) rotateY('+((x-.5)*9)+'deg) translateY(-5px)';
+     });
+     card.addEventListener('pointerleave',function(){card.style.transform=''});
+   });
+ }
+ // gentle stars / particles
+ var cv=document.getElementById('stars'); if(!cv||reduced) return;
+ var ctx=cv.getContext('2d'),W,H,pts=[],N=Math.min(90,Math.floor(innerWidth/14));
+ function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}
+ size(); addEventListener('resize',size);
+ for(var i=0;i<N;i++)pts.push({x:Math.random(),y:Math.random(),r:Math.random()*1.7+.4,s:Math.random()*.00045+.00012,o:Math.random()*.6+.25,ph:Math.random()*6.28});
+ (function tick(t){
+   ctx.clearRect(0,0,W,H);
+   pts.forEach(function(p){
+     p.y-=p.s; if(p.y<-.02){p.y=1.02;p.x=Math.random()}
+     var tw=.55+.45*Math.sin(t/700+p.ph);
+     ctx.beginPath();ctx.arc(p.x*W,p.y*H,p.r,0,6.29);
+     ctx.fillStyle='rgba(210,220,255,'+(p.o*tw)+')';ctx.fill();
+   });
+   requestAnimationFrame(tick);
+ })(0);
+})();
+</script>
 </body>
 </html>
