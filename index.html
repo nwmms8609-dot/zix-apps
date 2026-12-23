@@ -1,134 +1,164 @@
 <!doctype html>
-<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Zix Apps — כל האפליקציות במקום אחד</title>
-<meta name="description" content="2ixgram, Zix Music ועוד פרויקטים של Zix — הורדות ואתרים במקום אחד.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+<title>ZIX — כל האפליקציות במקום אחד</title>
+<meta name="description" content="הבית של אפליקציות Zix: 2ixgram, Zix Music ועוד. הורדות ועדכונים במקום אחד.">
 <style>
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:Heebo,system-ui,sans-serif;background:#07090f;color:#f4f6fb;overflow-x:hidden}
-a{color:inherit;text-decoration:none}img{display:block}
-nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;mix-blend-mode:difference}
-nav b{font-size:20px;letter-spacing:3px}nav a{font-size:14px;opacity:.85;margin-inline-start:16px}
-/* HERO scroll zoom */
-.hero{height:230vh;position:relative;background:linear-gradient(180deg,#bfe3ff 0%,#eaf6ff 45%,#fff 100%);color:#0a1220}
-.hero-sticky{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center;text-align:center}
-.cloud{position:absolute;border-radius:50%;filter:blur(40px);background:#fff;opacity:.8}
-.c1{width:55vw;height:22vw;top:12%;inset-inline-start:-10%}.c2{width:45vw;height:18vw;bottom:16%;inset-inline-end:-8%}
-.hero-inner{position:relative;z-index:2;padding:20px}
-.kicker{font-weight:600;letter-spacing:2px;opacity:.65}
-h1.zix{font-size:clamp(90px,26vw,340px);line-height:.9;font-weight:900;letter-spacing:.02em;direction:ltr;
- background:linear-gradient(120deg,#0ea5e9,#6366f1 35%,#ec4899 65%,#f59e0b);background-size:200% 200%;
- -webkit-background-clip:text;background-clip:text;color:transparent;will-change:transform,background-position}
-.hero p.sub{font-size:clamp(18px,4.5vw,30px);font-weight:600;margin-top:6px}
-.hero .hint{margin-top:26px;font-size:14px;opacity:.6;animation:bob 1.8s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(8px)}}
-.hero-icons{position:absolute;inset:auto 0 7%;display:flex;justify-content:center;gap:18px;z-index:2}
-.hero-icons img{width:64px;height:64px;border-radius:18px;box-shadow:0 18px 40px #0a122033}
-/* chevrons */
-.chev{background:#fff;color:#0a1220;padding:90px 20px 70px}
-.chev h2{font-size:clamp(30px,7vw,58px);font-weight:900;line-height:1.1;max-width:760px;margin:auto;text-align:center}
-.chev .lead{text-align:center;opacity:.65;margin:14px auto 44px;max-width:560px}
-.arrows{max-width:920px;margin:auto;display:grid;gap:14px}
-.arrow{display:flex;align-items:center;gap:18px;padding:18px 26px;background:#eef4fb;
- clip-path:polygon(0 0,calc(100% - 34px) 0,100% 50%,calc(100% - 34px) 100%,0 100%,34px 50%);
- opacity:0;transform:translateX(60px);transition:all .8s cubic-bezier(.2,.8,.2,1)}
-.arrow.in{opacity:1;transform:none}
-.arrow img{width:54px;height:54px;border-radius:14px}
-.arrow b{font-size:20px}.arrow span{display:block;opacity:.6;font-size:14px}
-/* dark projects */
-.dark{background:#07090f;padding:90px 20px 60px}
-.dark .tag{opacity:.5;letter-spacing:2px;font-size:13px}
-.dark h2{font-size:clamp(34px,8vw,72px);font-weight:900;line-height:1.05;margin:8px 0 40px}
-.row{border-top:1px solid #ffffff22}
-.row-head{width:100%;background:none;border:0;color:inherit;font:inherit;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:26px 4px;text-align:right}
-.row-head .name{font-size:clamp(34px,9vw,84px);font-weight:900;line-height:1;opacity:.35;transition:all .5s}
-.row.open .name,.row-head:hover .name{opacity:1}
-.row-head .go{font-size:clamp(28px,7vw,56px);transition:transform .5s}
-.row.open .go{transform:rotate(-90deg)}
-.row-body{max-height:0;overflow:hidden;transition:max-height .7s cubic-bezier(.2,.8,.2,1)}
-.row.open .row-body{max-height:420px}
-.row-in{display:flex;gap:20px;align-items:center;padding:4px 4px 34px;flex-wrap:wrap}
-.row-in img{width:92px;height:92px;border-radius:24px}
-.row-in p{flex:1;min-width:220px;opacity:.75;line-height:1.7}
-.btns{display:flex;gap:10px;flex-wrap:wrap}
-.btn{padding:13px 26px;border-radius:999px;font-weight:800;background:linear-gradient(120deg,#0ea5e9,#6366f1,#ec4899);background-size:200%;transition:background-position .5s,transform .2s}
-.btn:hover{background-position:100%;transform:translateY(-2px)}
-.btn.ghost{background:none;border:1px solid #ffffff55}
-.ver{font-size:13px;opacity:.5}
-footer{padding:60px 20px 90px;text-align:center;background:#07090f}
-footer .big{font-size:clamp(40px,11vw,110px);font-weight:900;direction:ltr;background:linear-gradient(120deg,#0ea5e9,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}
-footer p{opacity:.55;margin-top:10px}
-.reveal{opacity:0;transform:translateY(40px);transition:all .9s cubic-bezier(.2,.8,.2,1)}.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.arrow{opacity:1;transform:none}.hero{height:auto}.hero-sticky{position:static}}
-</style></head><body>
-<nav><b>ZIX</b><div><a href="#apps">אפליקציות</a><a href="#about">מה זה</a></div></nav>
+:root{--bg:#050607;--panel:#0b0d0f;--line:#23272c;--txt:#f4f6f8;--mut:#9aa3ad;--acc:#6ea8ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--acc);color:#000}
+nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(20px,5vw,56px);mix-blend-mode:difference;color:#fff}
+nav .logo{font-weight:900;letter-spacing:.35em;font-size:15px}
+nav .links{display:flex;gap:26px;font-size:13px}
+nav .links a{opacity:.75}nav .links a:hover{opacity:1}
+.hero-wrap{height:230vh;position:relative}
+.hero{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;background:radial-gradient(90% 70% at 50% 110%,#10161f 0%,var(--bg) 60%)}
+.hero .kicker{font-size:12px;letter-spacing:.5em;color:var(--mut);text-transform:uppercase;margin-bottom:2vh;opacity:var(--k,1)}
+.hero h1{font-size:clamp(110px,34vw,460px);line-height:.82;font-weight:900;letter-spacing:-.02em;direction:ltr;background:linear-gradient(180deg,#fff 30%,#8fa3ba 75%,#2a3442);-webkit-background-clip:text;background-clip:text;color:transparent;transform:scale(var(--s,1)) translateY(var(--y,0));will-change:transform}
+.hero .sub{margin-top:3vh;font-size:clamp(17px,2.6vw,26px);font-weight:600;opacity:var(--k,1)}
+.hero .sub b{color:var(--acc)}
+.hero .icons{display:flex;gap:18px;margin-top:4vh;opacity:var(--i,0);transform:translateY(calc((1 - var(--i,0))*40px))}
+.hero .icons img{width:64px;height:64px;border-radius:16px;border:1px solid var(--line)}
+.hero .hint{position:absolute;bottom:26px;font-size:11px;letter-spacing:.4em;color:var(--mut);opacity:var(--k,1);text-align:center}
+.hero .hint::after{content:"";display:block;width:1px;height:44px;background:linear-gradient(var(--acc),transparent);margin:10px auto 0;animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.manifesto{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:12vh clamp(20px,7vw,90px);border-top:1px solid var(--line)}
+.manifesto p{font-size:clamp(30px,6.2vw,76px);font-weight:800;line-height:1.12}
+.manifesto p span{color:#39414b;transition:color .5s}
+.manifesto p span.on{color:var(--txt)}
+.manifesto p span.acc.on{color:var(--acc)}
+.chevrons{padding:6vh 0 10vh;overflow:hidden}
+.chev{display:flex;align-items:center;gap:22px;background:var(--panel);border-block:1px solid var(--line);padding:20px clamp(20px,7vw,90px);margin:14px 0;clip-path:polygon(0 0,calc(100% - 34px) 0,100% 50%,calc(100% - 34px) 100%,0 100%,34px 50%);transform:translateX(60px);opacity:0;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .8s}
+.chev:nth-child(even){transform:translateX(-60px)}
+.chev.on{transform:none;opacity:1}
+.chev img{width:46px;height:46px;border-radius:12px}
+.chev .t{font-size:clamp(19px,3.4vw,32px);font-weight:800}
+.chev .d{color:var(--mut);font-size:14px;margin-top:2px}
+.chev .n{margin-inline-start:auto;font-size:13px;color:var(--acc);letter-spacing:.3em;direction:ltr}
+.projects{padding:10vh clamp(20px,7vw,90px) 6vh;border-top:1px solid var(--line)}
+.projects .head{font-size:12px;letter-spacing:.5em;color:var(--mut);margin-bottom:4vh}
+.row{border-top:1px solid var(--line);cursor:pointer}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row .bar{display:flex;align-items:baseline;gap:18px;padding:26px 0}
+.row .num{font-size:13px;color:var(--mut);direction:ltr;letter-spacing:.2em}
+.row h2{font-size:clamp(36px,8.5vw,104px);font-weight:900;line-height:1;color:#454e59;transition:color .45s}
+.row .ver{font-size:13px;color:var(--mut);direction:ltr;white-space:nowrap}
+.row .arrow{margin-inline-start:auto;font-size:clamp(24px,4vw,44px);color:#454e59;transition:transform .45s,color .45s}
+.row.open h2{color:var(--txt)}
+.row.open .arrow{transform:rotate(-45deg);color:var(--acc)}
+.row .body{max-height:0;overflow:hidden;transition:max-height .65s cubic-bezier(.2,.8,.2,1)}
+.row.open .body{max-height:460px}
+.row .inner{display:flex;gap:26px;align-items:flex-start;padding:4px 0 34px}
+.row .inner img{width:84px;height:84px;border-radius:20px;border:1px solid var(--line);flex:none}
+.row .inner p{color:var(--mut);font-size:16px;line-height:1.65;max-width:560px}
+.btns{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+.btn{padding:13px 26px;border-radius:999px;font-weight:700;font-size:15px;border:1px solid var(--line);transition:.25s}
+.btn.main{background:var(--txt);color:#000;border-color:var(--txt)}
+.btn:hover{border-color:var(--acc);color:var(--acc)}
+.btn.main:hover{background:var(--acc);color:#000}
+footer{padding:14vh clamp(20px,7vw,90px) 8vh;border-top:1px solid var(--line);text-align:center}
+footer .big{font-size:clamp(70px,20vw,260px);font-weight:900;line-height:.9;direction:ltr;color:transparent;-webkit-text-stroke:1px #39414b}
+footer p{color:var(--mut);margin-top:22px;font-size:14px}
+@media(max-width:640px){.row .inner{flex-direction:column}.chev .n{display:none}nav .links{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero-wrap{height:auto}.hero{position:static;min-height:100svh}.chev{transform:none;opacity:1}.manifesto p span{color:var(--txt)}}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="#">ZIX</a><div class="links"><a href="#apps">אפליקציות</a><a href="#about">על Zix</a></div></nav>
 
-<section class="hero" id="hero"><div class="hero-sticky">
-<div class="cloud c1"></div><div class="cloud c2"></div>
-<div class="hero-inner" id="heroInner">
-<div class="kicker">כל האפליקציות · מקום אחד</div>
-<h1 class="zix" id="zixTitle">ZIX</h1>
-<p class="sub">תמצא את מה שמזיז אותך</p>
-<div class="hint">גלול למטה ↓</div>
+<div class="hero-wrap" id="heroWrap">
+ <section class="hero">
+  <div class="kicker">Zix Apps</div>
+  <h1>ZIX</h1>
+  <div class="sub">כל האפליקציות. <b>בית אחד.</b></div>
+  <div class="icons"><img src="assets/zixgram.png" alt="2ixgram"><img src="assets/zix-music.png" alt="Zix Music"></div>
+  <div class="hint">גלול</div>
+ </section>
 </div>
-<div class="hero-icons"><img src="assets/zixgram.png" alt="2ixgram"><img src="assets/zix-music.png" alt="Zix Music"></div>
-</div></section>
 
-<section class="chev" id="about">
-<h2 class="reveal">זה לא רק אפליקציות.<br>זה הבית של Zix.</h2>
-<p class="lead reveal">טלגרם עם זכוכית נוזלית, מוזיקה, בוט ומשחק — הכול נבנה כאן, והכול מתעדכן מכאן.</p>
-<div class="arrows">
-<div class="arrow"><img src="assets/zixgram.png" alt=""><div><b>2ixgram</b><span>הטלגרם של Zix, בעיצוב זכוכית</span></div></div>
-<div class="arrow"><img src="assets/zix-music.png" alt=""><div><b>Zix Music</b><span>שירים מיוטיוב וממקור חינמי</span></div></div>
-<div class="arrow"><div><b>ועוד בדרך</b><span>בוט וואטסאפ ומשחק עולם פתוח בפיתוח</span></div></div>
-</div></section>
+<section class="manifesto" id="about"><p id="manifestoText"></p></section>
 
-<section class="dark" id="apps">
-<div class="tag">הפרויקטים</div><h2 class="reveal">בחר את שלך.</h2>
-
-<div class="row"><button class="row-head"><span class="name">2ixgram כסף</span><span class="go">←</span></button>
-<div class="row-body"><div class="row-in"><img src="assets/zixgram.png" alt="2ixgram">
-<p>לקוח טלגרם עם זכוכית נוזלית אמיתית, Zix AI, מנהל הורדות, צ'אטים מוסתרים ונעילת אפליקציה. <span class="ver">גרסה 6.3</span></p>
-<div class="btns"><a class="btn" href="https://github.com/nwmms8609-dot/zixgram/releases/download/v1.0-debug/zixgram.apk">הורדה</a><a class="btn ghost" href="https://nwmms8609-dot.github.io/zixgram/">לאתר</a></div>
-</div></div></div>
-
-<div class="row"><button class="row-head"><span class="name">2ixgram רגילה</span><span class="go">←</span></button>
-<div class="row-body"><div class="row-in"><img src="assets/zixgram.png" alt="2ixgram">
-<p>הגרסה הרגילה של הטלגרם של Zix, באותו עיצוב נקי.</p>
-<div class="btns"><a class="btn" href="https://zixgram-app-2026.ai.studio/">לאתר</a></div>
-</div></div></div>
-
-<div class="row"><button class="row-head"><span class="name">Zix Music</span><span class="go">←</span></button>
-<div class="row-body"><div class="row-in"><img src="assets/zix-music.png" alt="Zix Music">
-<p>אפליקציית שירים: מקטע YouTube עם הנגן הרשמי, מקור חינמי לגמרי שעובד גם ברקע, מועדפים ופלייליסט. עדכונים מגיעים בתוך האפליקציה. <span class="ver">גרסה 1.9</span></p>
-<div class="btns"><a class="btn" href="https://nwmms8609-dot.github.io/zix-music-web/zix-music.apk">הורדה</a><a class="btn ghost" href="https://nwmms8609-dot.github.io/zix-music-web/">לאתר</a></div>
-</div></div></div>
-
-<div class="row"><button class="row-head"><span class="name">בוט וואטסאפ</span><span class="go">←</span></button>
-<div class="row-body"><div class="row-in">
-<p>בוט וואטסאפ עם יצירת תמונות ופקודות, רץ על הטלפון. כרגע למנהלים בלבד, בלי הורדה ציבורית.</p>
-</div></div></div>
-
-<div class="row"><button class="row-head"><span class="name">Zix Open World</span><span class="go">←</span></button>
-<div class="row-body"><div class="row-in">
-<p>משחק עולם פתוח בדפדפן עם רכבים ועיר חיה. בפיתוח, אפשר לנסות את הגרסה הנוכחית.</p>
-<div class="btns"><a class="btn" href="https://playcanv.as/p/pEQAVfqR/">לשחק</a></div>
-</div></div></div>
+<section class="chevrons">
+ <div class="chev"><img src="assets/zixgram.png" alt=""><div><div class="t">מהיר. נקי. שלך.</div><div class="d">אפליקציות שנבנו מהשטח, לפי מה שמשתמשים באמת מבקשים</div></div><div class="n">01</div></div>
+ <div class="chev"><img src="assets/zix-music.png" alt=""><div><div class="t">עדכונים שמגיעים אליך</div><div class="d">גרסה חדשה? היא מחכה לך בתוך האפליקציה</div></div><div class="n">02</div></div>
+ <div class="chev"><div><div class="t">בלי רעש מיותר</div><div class="d">רק מה שעובד, בדיוק כמו שצריך</div></div><div class="n">03</div></div>
 </section>
 
-<footer><div class="big">ZIX</div><p>נבנה על ידי צוות Zix · העדכונים מגיעים מכאן</p></footer>
+<section class="projects" id="apps">
+ <div class="head">האפליקציות</div>
+
+ <article class="row">
+  <div class="bar"><span class="num">01</span><h2>2ixgram כסף</h2><span class="ver">v6.3</span><span class="arrow">←</span></div>
+  <div class="body"><div class="inner"><img src="assets/zixgram.png" alt="2ixgram">
+   <div><p>טלגרם בעיצוב זכוכית נוזלית אמיתית, עם Zix AI, מנהל הורדות, קריאה בלי סימון, צ'אטים מוסתרים ונעילת אפליקציה.</p>
+   <div class="btns"><a class="btn main" href="https://github.com/nwmms8609-dot/zixgram/releases/download/v1.0-debug/zixgram.apk">הורדה</a><a class="btn" href="https://nwmms8609-dot.github.io/zixgram/">לאתר</a></div></div>
+  </div></div>
+ </article>
+
+ <article class="row">
+  <div class="bar"><span class="num">02</span><h2>2ixgram רגילה</h2><span class="arrow">←</span></div>
+  <div class="body"><div class="inner"><img src="assets/zixgram.png" alt="2ixgram">
+   <div><p>הגרסה הרגילה של 2ixgram, עם אותו עיצוב זכוכית וחוויית שימוש חלקה.</p>
+   <div class="btns"><a class="btn main" href="https://zixgram-app-2026.ai.studio/">לאתר</a></div></div>
+  </div></div>
+ </article>
+
+ <article class="row">
+  <div class="bar"><span class="num">03</span><h2>Zix Music</h2><span class="ver">v1.9</span><span class="arrow">←</span></div>
+  <div class="body"><div class="inner"><img src="assets/zix-music.png" alt="Zix Music">
+   <div><p>נגן שירים עם YouTube ו-Audius, מועדפים, פלייליסט והיסטוריה. עדכונים מגיעים ישירות בתוך האפליקציה.</p>
+   <div class="btns"><a class="btn main" href="https://nwmms8609-dot.github.io/zix-music-web/zix-music.apk">הורדה</a><a class="btn" href="https://nwmms8609-dot.github.io/zix-music-web/">לאתר</a></div></div>
+  </div></div>
+ </article>
+
+ <article class="row">
+  <div class="bar"><span class="num">04</span><h2>בוט וואטסאפ</h2><span class="arrow">←</span></div>
+  <div class="body"><div class="inner">
+   <div><p>בוט וואטסאפ אישי עם יצירת תמונות ופקודות חכמות, רץ מהטלפון.</p></div>
+  </div></div>
+ </article>
+
+ <article class="row">
+  <div class="bar"><span class="num">05</span><h2>Zix Open World</h2><span class="ver">בפיתוח</span><span class="arrow">←</span></div>
+  <div class="body"><div class="inner">
+   <div><p>משחק עולם פתוח בדפדפן, עם רכבים ועיר חיה. עדיין בפיתוח.</p>
+   <div class="btns"><a class="btn main" href="https://playcanv.as/p/pEQAVfqR/">לשחק</a></div></div>
+  </div></div>
+ </article>
+</section>
+
+<footer><div class="big">ZIX</div><p>נבנה על ידי צוות Zix</p></footer>
 
 <script>
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const hero=document.getElementById('hero'),title=document.getElementById('zixTitle'),inner=document.getElementById('heroInner');
-if(!reduce){let tick=false;addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{
- const r=hero.getBoundingClientRect(),total=hero.offsetHeight-innerHeight;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wrap=document.getElementById('heroWrap'),hero=wrap.querySelector('.hero');
+function onScroll(){
+ if(reduced)return;
+ const r=wrap.getBoundingClientRect(),total=wrap.offsetHeight-innerHeight;
  const p=Math.min(1,Math.max(0,-r.top/total));
- title.style.transform=`scale(${1+p*1.6})`;title.style.backgroundPosition=`${p*100}% 50%`;
- inner.style.opacity=p>.75?String(1-(p-.75)*4):'1';tick=false})},{passive:true})}
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
- if(e.target.classList.contains('row'))e.target.classList.add('open')}}),{threshold:.35});
-document.querySelectorAll('.reveal,.arrow,.row').forEach(el=>io.observe(el));
-document.querySelectorAll('.row-head').forEach(h=>h.onclick=()=>h.parentElement.classList.toggle('open'));
-</script></body></html>
+ hero.style.setProperty('--s',1+p*2.6);
+ hero.style.setProperty('--y',(p*-6)+'vh');
+ hero.style.setProperty('--k',Math.max(0,1-p*2.2));
+ hero.style.setProperty('--i',Math.min(1,Math.max(0,(p-.45)*2.4)));
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const words='זה לא עוד אתר אפליקציות. זה המקום שבו כל מה ש-Zix בונה גר, מתעדכן ומגיע אליך.'.split(' ');
+const mp=document.getElementById('manifestoText');
+mp.innerHTML=words.map(w=>'<span'+(w.includes('Zix')?' class="acc"':'')+'>'+w+'</span>').join(' ');
+const spans=[...mp.querySelectorAll('span')];
+new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting){spans.forEach((s,i)=>setTimeout(()=>s.classList.add('on'),reduced?0:i*90));o.disconnect()}})},{threshold:.35}).observe(mp);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.4});
+document.querySelectorAll('.chev').forEach(el=>io.observe(el));
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('open')}),{threshold:.55});
+document.querySelectorAll('.row').forEach(row=>{
+ rio.observe(row);
+ row.querySelector('.bar').addEventListener('click',ev=>{if(!ev.target.closest('a'))row.classList.toggle('open')});
+});
+</script>
+</body>
+</html>
