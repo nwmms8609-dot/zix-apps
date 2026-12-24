@@ -90,12 +90,11 @@ footer{text-align:center;color:#6b7290;font-size:13.5px;margin-top:42px;line-hei
 
   <article class="card">
     <div class="top"><div class="icon"><img src="assets/zix-music.png" alt="Zix Music"></div>
-      <div><h2>Zix Music</h2><div class="ver">גרסה 2.1 · אנדרואיד</div></div></div>
+      <div><h2>Zix Music</h2><div class="ver">גרסה 2.3 · אנדרואיד</div></div></div>
     <p>אפליקציית שירים: מקטע YouTube ב־10 ש"ח לחודש בלי פרסומות, מקטע Audius חינמי לגמרי עם ניגון ברקע, ומועדפים ופלייליסטים.</p>
     <div class="tags"><span class="tag">בלי פרסומות</span><span class="tag">ניגון ברקע</span><span class="tag">עדכונים מהאפליקציה</span></div>
     <div class="btns">
-      <button type="button" class="btn main" id="music-download" style="border:0;cursor:pointer;font-family:inherit">הורדה</button>
-      <span style="align-self:center;color:var(--mut);font-size:14px">כרגע אי אפשר להוריד, בפיתוח</span>
+      <a class="btn main" href="https://nwmms8609-dot.github.io/zix-music-web/zix-music.apk">הורדה</a>
       <a class="btn ghost" href="https://nwmms8609-dot.github.io/zix-music-web/">לאתר האפליקציה</a>
     </div>
   </article>
@@ -136,15 +135,5 @@ document.querySelectorAll('.card,.community').forEach(el=>io.observe(el));
 </script>
 <style>@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}</style>
 
-<script>
-document.getElementById('music-download').addEventListener('click',async()=>{
-  const code=prompt('הקישו סיסמה להורדת Zix Music');
-  if(code===null)return;
-  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code.trim()));
-  const hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
-  if(hex==='70d0c93f75ab1367ff642d75725f71749b18a90f253f9dbdd7a9c4cd1b79e057'){location.href='https://nwmms8609-dot.github.io/zix-music-web/zix-music.apk';}
-  else{alert('סיסמה שגויה');}
-});
-</script>
 </body>
 </html>
