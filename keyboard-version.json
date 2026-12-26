@@ -1,7 +1,7 @@
 {
-  "versionCode": 7,
-  "versionName": "6.1",
+  "versionCode": 8,
+  "versionName": "6.2",
   "mandatory": true,
   "downloadUrl": "https://nwmms8609-dot.github.io/zix-apps/downloads/zix-keyboard.apk",
-  "notes": "תיקון הקלדה קולית שלא תחזור אחרי שליחה, תיקון אוטומטי חכם ורגוע יותר, ועדכון חובה בתוך המקלדת."
+  "notes": "אייקון חדש ומושקע למקלדת Zix — Z זוהרת מעל מקשי זכוכית."
 }
