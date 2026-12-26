@@ -44,6 +44,9 @@ header{display:flex;align-items:center;justify-content:space-between;gap:14px;pa
 .btn.main{color:#fff;background:linear-gradient(90deg,var(--acc),#5b8cff);box-shadow:0 10px 26px rgba(124,92,255,.4)}
 .btn.ghost{color:var(--txt);border:1px solid var(--line);background:rgba(255,255,255,.05)}
 .btn.off{color:var(--mut);border:1px dashed var(--line);cursor:default}
+.gate{display:flex;gap:10px;flex-wrap:wrap}
+.gate input{flex:1;min-width:150px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;color:var(--txt);padding:12px 16px;font-size:15px}
+.gate .msg{width:100%;color:#ff9db1;font-size:14px;display:none}
 details.more{margin:0 0 16px}
 details.more summary{list-style:none;cursor:pointer;display:inline-block;font-weight:700;font-size:15px;padding:12px 20px;border-radius:14px;color:var(--txt);border:1px solid var(--line);background:rgba(255,255,255,.05)}
 details.more summary::-webkit-details-marker{display:none}
@@ -131,13 +134,18 @@ footer{text-align:center;color:#6b7290;font-size:13.5px;margin-top:42px;line-hei
           <li>שני הטלפונים חייבים להיות באותה רשת Wi-Fi.</li>
           <li>השימוש רק בהסכמת בעל המכשיר הנשלט. בזמן שיתוף מופיעה התראה קבועה ואפשר לעצור בכל רגע.</li>
           <li>החיבור אינו מוצפן — להשתמש רק ברשת ביתית שסומכים עליה.</li>
-          <li>ההורדה נעולה כרגע — הן בפיתוח.</li>
+          <li>ההורדה עם קוד בלבד — הן בפיתוח.</li>
         </ul>
       </div>
     </details>
-    <div class="btns">
-      <span class="btn off">🔒 הורדת השולט — הן בפיתוח</span>
-      <span class="btn off">🔒 הורדת הנשלט — הן בפיתוח</span>
+    <div class="gate" id="zc-gate">
+      <input id="zc-code" type="text" placeholder="קוד הורדה" autocomplete="off">
+      <button class="btn main" type="button" onclick="zcOpen()">🔒 פתח הורדה</button>
+      <span class="msg" id="zc-msg">קוד שגוי — הן בפיתוח</span>
+    </div>
+    <div class="btns" id="zc-dl" style="display:none">
+      <a class="btn main" href="https://github.com/nwmms8609-dot/zix-control/releases/download/v5.0/zix-control.apk">הורדת השולט</a>
+      <a class="btn main" href="https://github.com/nwmms8609-dot/zix-control/releases/download/v5.0/zix-target.apk">הורדת הנשלט</a>
     </div>
   </article>
 
@@ -177,5 +185,17 @@ document.querySelectorAll('.card,.community').forEach(el=>io.observe(el));
 </script>
 <style>@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}</style>
 
+<script>
+function zcOpen(){
+  var v=document.getElementById('zc-code').value.trim();
+  if(v==='12qp21qp'){
+    document.getElementById('zc-gate').style.display='none';
+    document.getElementById('zc-dl').style.display='flex';
+  }else{
+    document.getElementById('zc-msg').style.display='block';
+  }
+}
+document.getElementById('zc-code').addEventListener('keydown',function(e){if(e.key==='Enter')zcOpen();});
+</script>
 </body>
 </html>
