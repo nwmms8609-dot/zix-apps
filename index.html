@@ -44,6 +44,12 @@ header{display:flex;align-items:center;justify-content:space-between;gap:14px;pa
 .btn.main{color:#fff;background:linear-gradient(90deg,var(--acc),#5b8cff);box-shadow:0 10px 26px rgba(124,92,255,.4)}
 .btn.ghost{color:var(--txt);border:1px solid var(--line);background:rgba(255,255,255,.05)}
 .btn.off{color:var(--mut);border:1px dashed var(--line);cursor:default}
+details.more{margin:0 0 16px}
+details.more summary{list-style:none;cursor:pointer;display:inline-block;font-weight:700;font-size:15px;padding:12px 20px;border-radius:14px;color:var(--txt);border:1px solid var(--line);background:rgba(255,255,255,.05)}
+details.more summary::-webkit-details-marker{display:none}
+details.more .body{margin-top:14px;border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:rgba(255,255,255,.03);color:var(--mut);line-height:1.75;font-size:15px}
+details.more .body b{color:var(--txt)}
+details.more .body ul{margin:6px 18px 12px 0;padding:0}
 .community{margin-top:44px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px 20px;backdrop-filter:blur(14px)}
 .community h2{font-size:24px;margin-bottom:8px}
 .community p{color:var(--mut);margin-bottom:18px}
@@ -104,6 +110,31 @@ footer{text-align:center;color:#6b7290;font-size:13.5px;margin-top:42px;line-hei
       <div><h2>השולט והנשלט</h2><div class="ver">גרסה 5.0 · אנדרואיד · הן בפיתוח</div></div></div>
     <p>שליטה מרחוק בין שני טלפונים באותה רשת Wi-Fi: מתקינים את השולט בטלפון אחד ואת הנשלט בשני, מתחברים עם קוד, ורואים ושולטים במסך — רק בהסכמת בעל המכשיר.</p>
     <div class="tags"><span class="tag">שיתוף מסך</span><span class="tag">שליטה במגע</span><span class="tag">אותו Wi-Fi</span></div>
+    <details class="more">
+      <summary>פרטים</summary>
+      <div class="body">
+        <b>מה זה עושה?</b>
+        <ul>
+          <li><b>הנשלט</b> — מתקינים בטלפון שמשתף את המסך. מפעילים הרשאת מגע, לוחצים "התחל שיתוף", ומופיעים כתובת וקוד בן 6 ספרות.</li>
+          <li><b>השולט</b> — מתקינים בטלפון שממנו שולטים. מזינים את הכתובת והקוד, והמסך של הנשלט מופיע — מגע עליו שולט בטלפון השני.</li>
+        </ul>
+        <b>פיצ'רים</b>
+        <ul>
+          <li>איכות תמונה חסכונית / רגילה / חדה, מסך מלא וניתוק מהשולט</li>
+          <li>כפתורי חזרה, בית, אחרונים, התראות, נעילה וצילום מסך במכשיר הנשלט</li>
+          <li>שמירת צילום של המסך המשותף לגלריה של השולט</li>
+          <li>בנשלט: מצב חיבור, העתקת כתובת וקוד, ושליחתם עם קישור הורדה לשולט בלחיצה אחת</li>
+          <li>בכל אפליקציה קישור להורדת השנייה, קבוצת וואטסאפ וטיקטוק</li>
+        </ul>
+        <b>חשוב לדעת</b>
+        <ul>
+          <li>שני הטלפונים חייבים להיות באותה רשת Wi-Fi.</li>
+          <li>השימוש רק בהסכמת בעל המכשיר הנשלט. בזמן שיתוף מופיעה התראה קבועה ואפשר לעצור בכל רגע.</li>
+          <li>החיבור אינו מוצפן — להשתמש רק ברשת ביתית שסומכים עליה.</li>
+          <li>ההורדה נעולה כרגע — הן בפיתוח.</li>
+        </ul>
+      </div>
+    </details>
     <div class="btns">
       <span class="btn off">🔒 הורדת השולט — הן בפיתוח</span>
       <span class="btn off">🔒 הורדת הנשלט — הן בפיתוח</span>
