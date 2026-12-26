@@ -1,0 +1,7 @@
+{
+  "versionCode": 7,
+  "versionName": "6.1",
+  "mandatory": true,
+  "downloadUrl": "https://nwmms8609-dot.github.io/zix-apps/downloads/zix-keyboard.apk",
+  "notes": "תיקון הקלדה קולית שלא תחזור אחרי שליחה, תיקון אוטומטי חכם ורגוע יותר, ועדכון חובה בתוך המקלדת."
+}
