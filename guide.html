@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מדריך שרת פרטי מהטרמינל — Zix</title>
+<meta name="description" content="מדריך מפורט להרצת שרת פרטי מהטרמינל וחיבור לטלפון, כמעט על כל מכשיר. 4 ש״ח כולל עזרה.">
+<link rel="icon" href="assets/zix-control.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#07080f;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.11);--txt:#f2f4fb;--mut:#a7aec4;--acc:#6d7cff;--acc2:#9fb4ff;--green:#25d366}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden}
+#code{position:fixed;inset:0;opacity:.16;pointer-events:none}
+.glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(700px 420px at 85% -5%,rgba(90,110,255,.25),transparent 60%),radial-gradient(650px 420px at 8% 12%,rgba(56,150,255,.14),transparent 60%),radial-gradient(800px 500px at 50% 115%,rgba(45,212,191,.10),transparent 60%)}
+.wrap{position:relative;max-width:980px;margin:0 auto;padding:28px 18px 70px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:6px 2px 26px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px;text-decoration:none;color:var(--txt)}
+.logo img{width:46px;height:46px;border-radius:13px;box-shadow:0 8px 26px rgba(124,92,255,.45)}
+.logo span{background:linear-gradient(90deg,#fff,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav a{color:var(--mut);text-decoration:none;font-size:15px;margin-inline-start:18px}
+.hero{text-align:center;padding:34px 10px 8px;animation:up .7s ease both}
+.badge{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#dbe2f5;font-size:13.5px;margin-bottom:18px;backdrop-filter:blur(8px)}
+.hero h1{font-size:clamp(34px,7.5vw,62px);line-height:1.15;font-weight:900}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc2),var(--acc),#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:clamp(16px,3.6vw,20px);margin:16px auto 0;max-width:660px;line-height:1.65}
+.price{margin:26px auto 0;display:inline-flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 26px;backdrop-filter:blur(12px)}
+.price b{font-size:40px}
+.price span{color:var(--mut);text-align:right;line-height:1.5;font-size:15px}
+.term{max-width:720px;margin:34px auto 0;background:rgba(5,10,24,.88);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-align:left;direction:ltr;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.term .bar{display:flex;gap:8px;padding:12px 16px;background:rgba(255,255,255,.05);border-bottom:1px solid var(--line)}
+.term .bar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}
+.term .bar i:nth-child(2){background:#febc2e}.term .bar i:nth-child(3){background:#28c840}
+.term pre{padding:20px 22px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14.5px;line-height:1.9;color:#9fd8ff;white-space:pre-wrap}
+.term .ok{color:#4ade80}.term .dim{color:#7c8db0}
+.cursor{display:inline-block;width:9px;height:17px;background:#9fd8ff;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;backdrop-filter:blur(14px);animation:up .7s ease both}
+.card h2{font-size:22px;font-weight:800;margin-bottom:12px}
+.card p,.card li{color:var(--mut);line-height:1.75;font-size:15.5px}
+.card ul{margin-inline-start:20px}
+.card li{margin-bottom:6px}
+.card b{color:var(--txt)}
+.steps{counter-reset:s}
+.steps li{list-style:none;position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:0;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;background:linear-gradient(140deg,var(--acc),#38bdf8)}
+.order{margin-top:40px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px 26px;backdrop-filter:blur(14px);text-align:center}
+.order h2{font-size:26px;font-weight:900;margin-bottom:8px}
+.order p{color:var(--mut);line-height:1.7;max-width:560px;margin:0 auto 20px}
+form{max-width:520px;margin:0 auto;display:grid;gap:12px;text-align:right}
+label{font-size:14.5px;color:var(--mut);font-weight:700}
+input,select,textarea{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;color:var(--txt);padding:14px 16px;font-size:16px;font-family:inherit}
+select option{color:#111}
+textarea{resize:vertical;min-height:74px}
+.btn{display:inline-block;text-decoration:none;font-weight:800;font-size:17px;padding:15px 26px;border-radius:15px;border:0;cursor:pointer;font-family:inherit;transition:transform .15s ease}
+.btn:active{transform:scale(.97)}
+.btn.wa{color:#062b16;background:linear-gradient(90deg,var(--green),#4be07f);box-shadow:0 12px 30px rgba(37,211,102,.35);width:100%}
+.btn.ghost{color:var(--txt);border:1px solid var(--line);background:rgba(255,255,255,.05)}
+.small{font-size:13.5px;color:var(--mut);margin-top:12px;line-height:1.7}
+footer{text-align:center;color:#6b7290;font-size:13.5px;margin-top:42px;line-height:1.8}
+footer a{color:var(--acc2);text-decoration:none}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="code"></canvas>
+<div class="glow"></div>
+<div class="wrap">
+<header>
+  <a class="logo" href="./"><img src="assets/zix-control.png" alt="Zix"><span>Zix Apps</span></a>
+  <nav class="nav"><a href="./">כל האפליקציות</a><a href="#order">לקניית המדריך</a></nav>
+</header>
+
+<section class="hero">
+  <span class="badge">💻 מדריך חדש מבית Zix</span>
+  <h1>שרת פרטי מהטרמינל<br><em>מחובר לטלפון שלך</em></h1>
+  <p>הצלחתי להריץ על המאק שלי, ישר מהטרמינל, שרת פרטי שמתחבר לטלפון — ואפשר לעשות את זה כמעט על כל מכשיר. הכנתי מדריך מפורט, צעד אחרי צעד, שמראה בדיוק איך עושים את זה.</p>
+  <div class="price"><b>4 ש״ח</b><span>המדריך המלא<br>+ עזרה אישית בהקמה</span></div>
+
+  <div class="term" aria-hidden="true">
+    <div class="bar"><i></i><i></i><i></i></div>
+    <pre><span class="dim">$</span> ./start-server
+<span class="dim">starting private server…</span>
+<span class="ok">✓ server running</span>
+<span class="dim">waiting for phone…</span>
+<span class="ok">✓ phone connected</span>
+<span class="dim">$</span> <span class="cursor"></span></pre>
+  </div>
+</section>
+
+<div class="grid">
+  <article class="card">
+    <h2>מה יש במדריך?</h2>
+    <ul>
+      <li>הקמת השרת מהטרמינל, <b>צעד אחרי צעד</b>, בלי לדלג על כלום</li>
+      <li>חיבור הטלפון לשרת ובדיקה שהכול עובד</li>
+      <li>מה עושים כשמשהו נתקע — <b>פתרונות לשגיאות נפוצות</b></li>
+      <li>טיפים להרצה יציבה ובטוחה ברשת הביתית</li>
+    </ul>
+  </article>
+  <article class="card">
+    <h2>על איזה מכשיר?</h2>
+    <p>אני הרצתי את זה על <b>מאק</b>, אבל במדריך מוסבר איך להתאים את זה כמעט לכל מכשיר:</p>
+    <ul>
+      <li>Mac</li>
+      <li>Windows</li>
+      <li>Linux</li>
+      <li>מחשב ישן שיושב בבית</li>
+    </ul>
+  </article>
+  <article class="card">
+    <h2>איך זה עובד?</h2>
+    <ul class="steps">
+      <li>מגישים בקשה כאן למטה — זה מעביר אותך לוואטסאפ שלי עם הודעה מוכנה</li>
+      <li>משלמים <b>4 ש״ח</b> ומקבלים את המדריך המלא</li>
+      <li>מקימים לפי המדריך, ואם נתקעים — <b>אני עוזר אישית</b> עד שזה עובד</li>
+    </ul>
+  </article>
+</div>
+
+<section class="order" id="order">
+  <h2>רוצה את המדריך?</h2>
+  <p>מלא פרטים ולחץ על הכפתור — זה יפתח את הוואטסאפ שלי עם הודעה מסודרת ומוכנה לשליחה, ונחזור אליך שם עם כל הפרטים.</p>
+  <form id="f">
+    <div><label for="name">שם</label><input id="name" type="text" placeholder="איך קוראים לך?" autocomplete="name"></div>
+    <div><label for="device">על איזה מכשיר תריץ את השרת?</label>
+      <select id="device">
+        <option>Mac</option><option>Windows</option><option>Linux</option>
+        <option>מחשב ישן בבית</option><option>עוד לא בטוח</option>
+      </select></div>
+    <div><label for="note">משהו נוסף? (לא חובה)</label><textarea id="note" placeholder="שאלה או בקשה מיוחדת…"></textarea></div>
+    <button class="btn wa" type="submit">שליחת בקשה בוואטסאפ 💬</button>
+  </form>
+  <p class="small">המחיר: 4 ש״ח, כולל המדריך המלא ועזרה בהקמה. פרטי התשלום יימסרו בוואטסאפ.</p>
+</section>
+
+<footer>
+  Created by Zix · <a href="./">כל אפליקציות Zix</a> · <a href="https://www.tiktok.com/@.zix36">טיקטוק @.zix36</a>
+</footer>
+</div>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var name=document.getElementById('name').value.trim();
+  var device=document.getElementById('device').value;
+  var note=document.getElementById('note').value.trim();
+  var msg='היי, אני רוצה לקנות את המדריך 📘\n'
+    +'המדריך: שרת פרטי מהטרמינל וחיבור לטלפון (4 ש״ח, כולל עזרה)\n'
+    +(name?'שם: '+name+'\n':'')
+    +'מכשיר: '+device
+    +(note?'\nהערה: '+note:'');
+  window.open('https://wa.me/972534159846?text='+encodeURIComponent(msg),'_blank');
+});
+(function(){
+  var c=document.getElementById('code'),x=c.getContext('2d'),cols,drops;
+  var chars='01<>/{}[]();:=+-$#abcdefzix';
+  function size(){c.width=innerWidth;c.height=innerHeight;cols=Math.floor(c.width/18);drops=[];for(var i=0;i<cols;i++)drops[i]=Math.random()*c.height/18;}
+  size();addEventListener('resize',size);
+  setInterval(function(){
+    x.fillStyle='rgba(7,8,15,.14)';x.fillRect(0,0,c.width,c.height);
+    x.font='15px monospace';
+    for(var i=0;i<cols;i++){
+      x.fillStyle=i%5?'#5b8cff':'#2dd4bf';
+      x.fillText(chars[Math.floor(Math.random()*chars.length)],i*18,drops[i]*18);
+      if(drops[i]*18>c.height&&Math.random()>.976)drops[i]=0;
+      drops[i]++;
+    }
+  },55);
+})();
+</script>
+</body>
+</html>
