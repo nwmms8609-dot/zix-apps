@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zix Keyboard — המקלדת של Zix</title>
+<meta name="description" content="מקלדת Zix בעברית ובאנגלית בעיצוב זכוכית: הצעות מילים, תיקון אוטומטי, הקלדה קולית, אימוג'י ורקע אישי. בלי הרשאת אינטרנט.">
+<link rel="icon" href="assets/zix-keyboard.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#07080f;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.11);--txt:#f2f4fb;--mut:#a7aec4;--acc:#6d7cff;--acc2:#9fb4ff}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden}
+.glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(700px 420px at 85% -5%,rgba(0,190,210,.18),transparent 60%),radial-gradient(650px 420px at 8% 12%,rgba(120,150,255,.13),transparent 60%),radial-gradient(800px 500px at 50% 115%,rgba(110,80,230,.12),transparent 60%)}
+.wrap{position:relative;max-width:980px;margin:0 auto;padding:28px 18px 70px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:6px 2px 20px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px}
+.logo img{width:46px;height:46px;border-radius:13px}
+.logo span{background:linear-gradient(90deg,#fff,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav a{color:var(--mut);text-decoration:none;font-size:15px;margin-inline-start:18px}
+.nav a:hover{color:#fff}
+.hero{text-align:center;padding:30px 10px 10px;animation:up .7s ease both}
+.hero img.appicon{width:104px;height:104px;border-radius:26px;box-shadow:0 16px 44px rgba(40,140,230,.45);margin-bottom:18px}
+.hero h1{font-size:clamp(36px,8vw,62px);line-height:1.12;font-weight:900}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#67e8f9,var(--acc2),#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:clamp(16px,3.6vw,20px);margin:16px auto 0;max-width:660px;line-height:1.65}
+.badge{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#dbe2f5;font-size:13.5px;margin-bottom:16px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:24px}
+.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:16px;padding:14px 26px;border-radius:14px}
+.btn.main{color:#fff;background:linear-gradient(90deg,#0891b2,var(--acc));box-shadow:0 10px 26px rgba(80,120,255,.4)}
+.btn.ghost{color:var(--txt);border:1px solid var(--line);background:rgba(255,255,255,.05)}
+.meta{color:var(--mut);font-size:13.5px;margin-top:12px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:38px}
+.shot{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;backdrop-filter:blur(14px)}
+.shot img{width:100%;border-radius:14px;display:block}
+.shot figcaption{color:var(--mut);font-size:14px;text-align:center;padding:12px 4px 4px;line-height:1.6}
+.note{color:#7d84a0;font-size:13px;text-align:center;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:34px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;backdrop-filter:blur(14px)}
+.card h2{font-size:22px;margin-bottom:12px}
+.card p,.card li{color:var(--mut);line-height:1.75;font-size:15.5px}
+.card ul,.card ol{margin:0 20px 0 0}
+.card b{color:var(--txt)}
+.privacy{border-color:rgba(103,232,249,.35)}
+.community{margin-top:40px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px 20px}
+.community h2{font-size:24px;margin-bottom:8px}
+.community p{color:var(--mut)}
+footer{text-align:center;color:#6b7290;font-size:13.5px;margin-top:42px;line-height:1.8}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(max-width:560px){.nav{display:none}.btn{flex:1;text-align:center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="wrap">
+<header>
+  <div class="logo"><img src="assets/zix-keyboard.png" alt="Zix Keyboard"><span>Zix Keyboard</span></div>
+  <nav class="nav"><a href="./">כל האפליקציות</a><a href="#install">התקנה</a><a href="#privacy">פרטיות</a></nav>
+</header>
+
+<section class="hero">
+  <img class="appicon" src="assets/zix-keyboard.png" alt="אייקון Zix Keyboard">
+  <div><span class="badge">צוות Zix · גרסה 6.0</span></div>
+  <h1>המקלדת שלך,<br><em>בסגנון שלך</em></h1>
+  <p>מקלדת עברית ואנגלית בעיצוב זכוכית, עם הצעות מילים ותיקון אוטומטי, הקלדה קולית, אימוג'י, ערכות צבע ורקע אישי מתמונה או וידאו.</p>
+  <div class="btns">
+    <a class="btn main" href="downloads/zix-keyboard.apk">⬇ הורדת Zix Keyboard</a>
+    <a class="btn ghost" href="./">לכל האפליקציות של Zix</a>
+  </div>
+  <div class="meta">אנדרואיד 7 ומעלה · כ־0.6MB · הורדה ישירה</div>
+</section>
+
+<section class="shots" aria-label="תצוגת מקלדת">
+  <figure class="shot"><img src="assets/keyboard-he.png" alt="תצוגת מקלדת עברית בעיצוב זכוכית כהה"><figcaption>עברית — מקשי זכוכית ושורת הצעות מילים</figcaption></figure>
+  <figure class="shot"><img src="assets/keyboard-en.png" alt="תצוגת מקלדת אנגלית בגווני טורקיז־סגול"><figcaption>English — אותם מקשי זכוכית, צבעים מהאייקון</figcaption></figure>
+  <figure class="shot"><img src="assets/keyboard-sym.png" alt="תצוגת מסך סימנים ומספרים"><figcaption>סימנים ומספרים — כולל ₪</figcaption></figure>
+</section>
+<p class="note">התמונות הן תצוגת מקלדת (הדמיה) לפי הפריסה והצבעים של האפליקציה, לא צילומי מסך.</p>
+
+<main class="grid">
+  <article class="card">
+    <h2>מה יש במקלדת?</h2>
+    <ul>
+      <li><b>עברית ואנגלית</b> + מסך סימנים ומספרים ואימוג'י</li>
+      <li><b>מנוע זכוכית</b> למקשים, ערכות צבע, ותמונת או וידאו רקע אישי</li>
+      <li><b>הצעות מילים ותיקון אוטומטי</b> ממילונים בעברית ובאנגלית, עם למידת מילים</li>
+      <li><b>הקלדה קולית</b> בעברית ובאנגלית, דרך שירות זיהוי הדיבור במכשיר</li>
+      <li><b>לוח העתקות</b>, שורת מספרים ומצב יד אחת</li>
+      <li>גובה מקשים, צליל, רטט, בועת אות, אות גדולה בתחילת משפט ושני רווחים = נקודה</li>
+    </ul>
+  </article>
+
+  <article class="card" id="install">
+    <h2>איך מתקינים ומפעילים?</h2>
+    <ol>
+      <li>מורידים את הקובץ מהכפתור למעלה ומתקינים אותו.</li>
+      <li>פותחים את <b>Zix Keyboard</b> ולוחצים <b>“1. הפעלת המקלדת”</b> — או נכנסים להגדרות ← ניהול כללי / מערכת ← מקלדת ← מקלדת על המסך, ומפעילים את Zix Keyboard.</li>
+      <li>לוחצים <b>“2. בחירת מקלדת”</b> ובוחרים ב־Zix Keyboard כמקלדת הנוכחית.</li>
+      <li>פותחים כל אפליקציית הודעות ומקלידים. בהגדרות המקלדת אפשר לבחור ערכת צבע, רקע, גובה ועוד.</li>
+    </ol>
+  </article>
+
+  <article class="card privacy" id="privacy">
+    <h2>פרטיות — בכנות</h2>
+    <p>למקלדת <b>אין הרשאת אינטרנט</b>, כך שהיא עצמה לא יכולה לשלוח את ההקלדות שלכם לשרת. ההרשאה היחידה שהיא מבקשת היא <b>מיקרופון</b>, ורק בשביל הקלדה קולית כשלוחצים על כפתור המיקרופון — הזיהוי נעשה דרך שירות זיהוי הדיבור של המכשיר.</p>
+    <p style="margin-top:10px">מילים שנלמדו, הגדרות והרקע שבחרתם נשמרים במכשיר עצמו, ואפשר למחוק מילים שנלמדו מתוך הגדרות המקלדת.</p>
+  </article>
+
+  <article class="card">
+    <h2>פרטים</h2>
+    <ul>
+      <li>גרסה <b>6.0</b> · אנדרואיד 7 ומעלה</li>
+      <li>גודל קובץ כ־<b>0.6MB</b> — קלה ומהירה</li>
+      <li>קישורים לקהילה ולאפליקציות Zix נמצאים גם בתוך האפליקציה</li>
+    </ul>
+    <div class="btns" style="justify-content:flex-start">
+      <a class="btn main" href="downloads/zix-keyboard.apk">⬇ הורדה</a>
+    </div>
+  </article>
+</main>
+
+<section class="community">
+  <h2>הקהילה שלנו</h2>
+  <p>עדכונים, גרסאות חדשות ועזרה — בטיקטוק ובקבוצת הוואטסאפ.</p>
+  <div class="btns">
+    <a class="btn main" href="https://www.tiktok.com/@.zix36">טיקטוק @.zix36</a>
+    <a class="btn ghost" href="https://chat.whatsapp.com/FS8F0z5ZsE6H2jDSX2zKdE?s=cl&amp;p=a&amp;iam=2">קבוצת וואטסאפ</a>
+  </div>
+</section>
+
+<footer>צוות Zix · Created by Zix</footer>
+</div>
+</body>
+</html>
