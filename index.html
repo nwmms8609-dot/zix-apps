@@ -59,11 +59,37 @@ details.more .body ul{margin:6px 18px 12px 0;padding:0}
 footer{text-align:center;color:#6b7290;font-size:13.5px;margin-top:42px;line-height:1.8}
 @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @media(max-width:560px){.nav{display:none}.card p{min-height:0}.btn{flex:1;text-align:center}}
+/* Zix Hub: sticky top bar + entry promo */
+.hub-bar{position:sticky;top:10px;z-index:60;display:flex;align-items:center;gap:12px;background:rgba(13,17,38,.82);border:1px solid rgba(159,180,255,.35);border-radius:18px;padding:10px 14px;margin-bottom:18px;backdrop-filter:blur(14px);box-shadow:0 12px 34px rgba(0,0,0,.45)}
+.hub-bar img{width:42px;height:42px;border-radius:12px;flex:0 0 auto}
+.hub-bar .t{flex:1;min-width:0}
+.hub-bar .t b{display:block;font-size:16px}
+.hub-bar .t span{display:block;color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hub-bar a{flex:0 0 auto;text-decoration:none;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(90deg,var(--acc),#5b8cff);padding:11px 20px;border-radius:13px;box-shadow:0 8px 22px rgba(90,110,255,.45)}
+.hub-bar a:active{transform:scale(.97)}
+.hub-modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(4,5,12,.72);backdrop-filter:blur(6px)}
+.hub-modal.open{display:flex}
+.hub-card{position:relative;width:100%;max-width:400px;text-align:center;background:linear-gradient(165deg,#121838,#0a0d22);border:1px solid rgba(159,180,255,.35);border-radius:28px;padding:34px 26px 26px;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:up .45s ease both}
+.hub-card img{width:112px;height:112px;border-radius:28px;box-shadow:0 16px 44px rgba(90,110,255,.55);margin-bottom:16px}
+.hub-card h2{font-size:27px;font-weight:900;margin-bottom:8px}
+.hub-card h2 em{font-style:normal;background:linear-gradient(90deg,var(--acc2),var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hub-card p{color:var(--mut);line-height:1.65;font-size:15.5px;margin-bottom:22px}
+.hub-card .dl{display:block;text-decoration:none;font-weight:800;font-size:17px;color:#fff;background:linear-gradient(90deg,var(--acc),#5b8cff);padding:15px;border-radius:16px;box-shadow:0 12px 30px rgba(90,110,255,.5)}
+.hub-card .dl:active{transform:scale(.98)}
+.hub-card .skip{display:block;width:100%;margin-top:10px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--txt);font:inherit;font-weight:700;font-size:15px;padding:13px;border-radius:16px;cursor:pointer}
+.hub-card .x{position:absolute;top:12px;inset-inline-end:12px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--mut);font-size:17px;cursor:pointer;line-height:1}
+.hub-card .priv{display:inline-block;margin-top:16px;color:var(--mut);font-size:13px}
+@media(max-width:560px){.hub-bar .t span{display:none}.hub-bar a{padding:11px 16px}}
 </style>
 </head>
 <body>
 <div class="glow"></div>
 <div class="wrap">
+<div class="hub-bar">
+  <img src="assets/zix-hub.png" alt="Zix Hub">
+  <div class="t"><b>Zix Hub — האפליקציה הראשית</b><span>כל האפליקציות של Zix וצ׳אט הקהילה במקום אחד</span></div>
+  <a href="https://nwmms8609-dot.github.io/zix-apps/downloads/zix-hub.apk">הורדה</a>
+</div>
 <header>
   <div class="logo"><img src="assets/zixgram.png" alt="Zix"><span>Zix Apps</span></div>
   <nav class="nav"><a href="#apps">אפליקציות</a><a href="#community">קהילה</a></nav>
@@ -226,6 +252,41 @@ function zcOpen(){
   }
 }
 document.getElementById('zc-code').addEventListener('keydown',function(e){if(e.key==='Enter')zcOpen();});
+</script>
+<div class="hub-modal" id="hubModal" role="dialog" aria-modal="true" aria-labelledby="hubTitle">
+  <div class="hub-card">
+    <button class="x" id="hubClose" aria-label="סגירה">✕</button>
+    <img src="assets/zix-hub.png" alt="אייקון Zix Hub">
+    <h2 id="hubTitle">הכירו את <em>Zix Hub</em></h2>
+    <p>האפליקציה הראשית של Zix: כל האפליקציות במקום אחד, התחברות עם Google וצ׳אט קבוצתי של הקהילה.</p>
+    <a class="dl" id="hubDownload" href="https://nwmms8609-dot.github.io/zix-apps/downloads/zix-hub.apk">הורדת האפליקציה</a>
+    <button class="skip" id="hubSkip">המשך לאתר</button>
+    <a class="priv" href="hub-privacy.html">פרטיות ותנאי שימוש</a>
+  </div>
+</div>
+<script>
+(function(){
+  var KEY='zixHubPromoClosedAt', WEEK=7*24*60*60*1000;
+  var modal=document.getElementById('hubModal');
+  if(!modal) return;
+  function remember(){ try{ localStorage.setItem(KEY,String(Date.now())); }catch(e){} }
+  function close(){ modal.classList.remove('open'); remember(); }
+  var last=0;
+  try{ last=parseInt(localStorage.getItem(KEY)||'0',10)||0; }catch(e){ return; }
+  if(Date.now()-last < WEEK) return;
+  setTimeout(function(){
+    modal.classList.add('open');
+    var skip=document.getElementById('hubSkip');
+    if(skip) skip.focus();
+  },600);
+  document.getElementById('hubSkip').addEventListener('click',close);
+  document.getElementById('hubClose').addEventListener('click',close);
+  document.getElementById('hubDownload').addEventListener('click',remember);
+  modal.addEventListener('click',function(e){ if(e.target===modal) close(); });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape' && modal.classList.contains('open')) close();
+  });
+})();
 </script>
 </body>
 </html>
