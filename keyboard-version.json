@@ -1,7 +1,7 @@
 {
-  "versionCode": 10,
-  "versionName": "6.4",
+  "versionCode": 11,
+  "versionName": "6.5",
   "mandatory": true,
   "downloadUrl": "https://nwmms8609-dot.github.io/zix-apps/downloads/zix-keyboard.apk",
-  "notes": "תוקן הפס הלבן מתחת למקלדת במצב כהה: האזור התחתון מתאים עכשיו לערכת הצבע והרקע שבחרתם."
+  "notes": "תוקן הפס הלבן מתחת למקלדת במצב כהה, ועדכון החובה מופיע עכשיו מיד בפתיחת המקלדת."
 }
