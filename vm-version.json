@@ -1,1 +1,1 @@
-{"apkUrl":"https://github.com/nwmms8609-dot/zix-vm/releases/download/v1.2/zix-vm.apk","notes":"תיקון הבהוב ומסך קטוע: מצב תצוגה יציב 60Hz, מסך מלא יציב וציור עד קצה המסך. בהגדרות Zix יש מתג 'מצב תצוגה יציב'.","versionCode":10600,"versionName":"1.2"}
+{"apkUrl":"https://github.com/nwmms8609-dot/zix-vm/releases/download/v1.3/zix-vm.apk","notes":"תיקון הבהוב בזמן מגע במסך: מצב תצוגה יציב נועל את קצב הרענון גם במגע. אם עדיין מהבהב, בדקו בהגדרות Zix ← תצוגה ש'מצב תצוגה יציב' דלוק והפעילו את האמולטור מחדש.","versionCode":10700,"versionName":"1.3"}
