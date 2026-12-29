@@ -80,6 +80,19 @@ footer{text-align:center;color:#6b7290;font-size:13.5px;margin-top:42px;line-hei
 .hub-card .x{position:absolute;top:12px;inset-inline-end:12px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--mut);font-size:17px;cursor:pointer;line-height:1}
 .hub-card .priv{display:inline-block;margin-top:16px;color:var(--mut);font-size:13px}
 @media(max-width:560px){.hub-bar .t span{display:none}.hub-bar a{padding:11px 16px}}
+/* NEXT OS: 7-day promo modal (2026-12-29 to 2027-01-05) */
+.next-modal{position:fixed;inset:0;z-index:110;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(4,5,12,.78);backdrop-filter:blur(6px)}
+.next-modal.open{display:flex}
+.next-card{position:relative;width:100%;max-width:380px;text-align:center;background:linear-gradient(165deg,#121838,#0a0d22);border:1px solid rgba(159,180,255,.35);border-radius:28px;padding:18px 18px 20px;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:up .45s ease both;max-height:94vh;overflow-y:auto}
+.next-card video{width:100%;max-height:58vh;object-fit:cover;border-radius:20px;display:block;background:#07080f}
+.next-card .prog{height:4px;border-radius:99px;background:rgba(255,255,255,.12);margin-top:12px;overflow:hidden}
+.next-card .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc2),var(--acc));border-radius:99px}
+.next-card .dl{display:none;text-decoration:none;font-weight:800;font-size:17px;color:#fff;background:linear-gradient(90deg,var(--acc),#5b8cff);padding:15px;border-radius:16px;box-shadow:0 12px 30px rgba(90,110,255,.5);margin-top:14px}
+.next-card .dl.show{display:block;animation:up .4s ease both}
+.next-card .dl:active{transform:scale(.98)}
+.next-card .skip{display:block;width:100%;margin-top:10px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--txt);font:inherit;font-weight:700;font-size:15px;padding:13px;border-radius:16px;cursor:pointer}
+.next-card .x{position:absolute;top:12px;inset-inline-end:12px;z-index:2;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(10,13,34,.75);color:#fff;font-size:17px;cursor:pointer;line-height:1}
+.next-card .more{display:inline-block;margin-top:14px;color:var(--mut);font-size:13.5px}
 </style>
 </head>
 <body>
@@ -102,6 +115,17 @@ footer{text-align:center;color:#6b7290;font-size:13.5px;margin-top:42px;line-hei
 </section>
 
 <main class="grid" id="apps">
+  <article class="card">
+    <div class="top"><div class="icon"><img src="assets/next-os.png" alt="NEXT OS"></div>
+      <div><h2>NEXT OS</h2><div class="ver">גרסה 3.7-beta · אנדרואיד · חדש</div></div></div>
+    <p>לאנצ'ר שמרגיש כמו מערכת הפעלה שלמה: מסך בית חדש, הגדרות מלאות בעברית בתוך הלאנצ'ר, מרכז התראות משלו, Wi-Fi ו־Bluetooth אמיתיים דרך Shizuku ועדכונים מתוך האפליקציה.</p>
+    <div class="tags"><span class="tag">מערכת הפעלה בטלפון</span><span class="tag">הגדרות בעברית</span><span class="tag">עדכונים מהאפליקציה</span></div>
+    <div class="btns">
+      <a class="btn main" href="downloads/next-os.apk">הורדה</a>
+      <a class="btn ghost" href="next-os.html">לאתר האפליקציה</a>
+    </div>
+  </article>
+
   <article class="card">
     <div class="top"><div class="icon"><img src="assets/zixgram.png" alt="2ixgram"></div>
       <div><h2>2ixgram כסף</h2><div class="ver">גרסה 6.6 · אנדרואיד</div></div></div>
@@ -277,6 +301,9 @@ document.getElementById('zc-code').addEventListener('keydown',function(e){if(e.k
 </div>
 <script>
 (function(){
+  // During the NEXT OS 7-day promo, only the NEXT OS popup shows.
+  var now=Date.now();
+  if(now>=Date.parse('2026-12-29T21:06:00+02:00') && now<Date.parse('2027-01-05T21:06:00+02:00')) return;
   var KEY='zixHubPromoClosedAt', WEEK=7*24*60*60*1000;
   var modal=document.getElementById('hubModal');
   if(!modal) return;
@@ -293,6 +320,52 @@ document.getElementById('zc-code').addEventListener('keydown',function(e){if(e.k
   document.getElementById('hubSkip').addEventListener('click',close);
   document.getElementById('hubClose').addEventListener('click',close);
   document.getElementById('hubDownload').addEventListener('click',remember);
+  modal.addEventListener('click',function(e){ if(e.target===modal) close(); });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape' && modal.classList.contains('open')) close();
+  });
+})();
+</script>
+<div class="next-modal" id="nextModal" role="dialog" aria-modal="true" aria-label="פרסומת NEXT OS">
+  <div class="next-card">
+    <button class="x" id="nextClose" aria-label="סגירה">✕</button>
+    <video id="nextVideo" src="assets/next-os-promo.mp4" poster="assets/next-os-promo-poster.jpg" muted playsinline preload="auto"></video>
+    <div class="prog"><i id="nextProg"></i></div>
+    <a class="dl" id="nextDownload" href="downloads/next-os.apk">הורדת NEXT OS</a>
+    <button class="skip" id="nextSkip">המשך לאתר</button>
+    <a class="more" href="next-os.html">לדף האפליקציה</a>
+  </div>
+</div>
+<script>
+(function(){
+  // NEXT OS promo: 7 days only, 2026-12-29 21:06 to 2027-01-05 21:06 (Israel time).
+  var START=Date.parse('2026-12-29T21:06:00+02:00');
+  var END=Date.parse('2027-01-05T21:06:00+02:00');
+  var now=Date.now();
+  if(now<START || now>=END) return;
+  var KEY='nextOsPromoClosedSession';
+  try{ if(sessionStorage.getItem(KEY)) return; }catch(e){}
+  var modal=document.getElementById('nextModal');
+  var video=document.getElementById('nextVideo');
+  var prog=document.getElementById('nextProg');
+  var dl=document.getElementById('nextDownload');
+  if(!modal || !video) return;
+  function remember(){ try{ sessionStorage.setItem(KEY,'1'); }catch(e){} }
+  function close(){ modal.classList.remove('open'); remember(); try{ video.pause(); }catch(e){} }
+  function showDownload(){ dl.classList.add('show'); }
+  setTimeout(function(){
+    modal.classList.add('open');
+    var p=video.play();
+    if(p && p.catch) p.catch(function(){ showDownload(); });
+  },600);
+  video.addEventListener('timeupdate',function(){
+    if(video.duration) prog.style.width=(video.currentTime/video.duration*100)+'%';
+  });
+  video.addEventListener('ended',function(){ prog.style.width='100%'; showDownload(); });
+  video.addEventListener('error',showDownload);
+  document.getElementById('nextSkip').addEventListener('click',close);
+  document.getElementById('nextClose').addEventListener('click',close);
+  dl.addEventListener('click',remember);
   modal.addEventListener('click',function(e){ if(e.target===modal) close(); });
   document.addEventListener('keydown',function(e){
     if(e.key==='Escape' && modal.classList.contains('open')) close();

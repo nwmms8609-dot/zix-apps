@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXT OS — מערכת הפעלה שלמה בטלפון שלך</title>
+<meta name="description" content="NEXT OS: לאנצ'ר שמרגיש כמו מערכת הפעלה שלמה. מסך בית חדש, הגדרות בעברית בתוך הלאנצ'ר, Wi-Fi ו-Bluetooth אמיתיים דרך Shizuku ועדכונים מתוך האפליקציה.">
+<link rel="icon" href="assets/next-os.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#07080f;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.11);--txt:#f2f4fb;--mut:#a7aec4;--acc:#6d7cff;--acc2:#9fb4ff}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden}
+.glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(700px 420px at 85% -5%,rgba(90,110,255,.22),transparent 60%),radial-gradient(650px 420px at 8% 12%,rgba(120,150,255,.12),transparent 60%),radial-gradient(800px 500px at 50% 115%,rgba(90,110,255,.10),transparent 60%)}
+.wrap{position:relative;max-width:980px;margin:0 auto;padding:28px 18px 70px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:6px 2px 20px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px}
+.logo img{width:46px;height:46px;border-radius:13px}
+.logo span{background:linear-gradient(90deg,#fff,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav a{color:var(--mut);text-decoration:none;font-size:15px;margin-inline-start:18px}
+.nav a:hover{color:#fff}
+.hero{text-align:center;padding:30px 10px 10px;animation:up .7s ease both}
+.hero img.appicon{width:104px;height:104px;border-radius:26px;box-shadow:0 16px 44px rgba(90,110,255,.5);margin-bottom:18px}
+.hero h1{font-size:clamp(36px,8vw,62px);line-height:1.12;font-weight:900}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc2),var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:clamp(16px,3.6vw,20px);margin:16px auto 0;max-width:660px;line-height:1.65}
+.badge{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#dbe2f5;font-size:13.5px;margin-bottom:16px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:24px}
+.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:16px;padding:14px 26px;border-radius:14px}
+.btn:active{transform:scale(.97)}
+.btn.main{color:#fff;background:linear-gradient(90deg,var(--acc),#5b8cff);box-shadow:0 10px 26px rgba(90,110,255,.45)}
+.btn.ghost{color:var(--txt);border:1px solid var(--line);background:rgba(255,255,255,.05)}
+.meta{color:var(--mut);font-size:13.5px;margin-top:12px;line-height:1.7}
+.promo{margin:34px auto 0;max-width:380px}
+.promo video{width:100%;border-radius:26px;border:1px solid var(--line);display:block;box-shadow:0 24px 60px rgba(0,0,0,.55);background:#07080f}
+.promo figcaption{color:var(--mut);font-size:13px;text-align:center;margin-top:10px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:34px}
+.shots figure{text-align:center}
+.shots img{width:100%;max-width:260px;border-radius:22px;border:1px solid var(--line)}
+.shots figcaption{color:var(--mut);font-size:13.5px;margin-top:10px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:34px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;backdrop-filter:blur(14px)}
+.card h2{font-size:22px;margin-bottom:12px}
+.card p,.card li{color:var(--mut);line-height:1.75;font-size:15.5px}
+.card ul,.card ol{margin:0 20px 0 0}
+.card b{color:var(--txt)}
+.community{margin-top:40px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px 20px}
+.community h2{font-size:24px;margin-bottom:8px}
+.community p{color:var(--mut)}
+footer{text-align:center;color:#6b7290;font-size:13.5px;margin-top:42px;line-height:1.8}
+footer a{color:#8b93b3}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(max-width:560px){.nav{display:none}.btn{flex:1;text-align:center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="wrap">
+<header>
+  <div class="logo"><img src="assets/next-os.png" alt="NEXT OS"><span>NEXT OS</span></div>
+  <nav class="nav"><a href="./">כל האפליקציות</a><a href="#features">פיצ'רים</a><a href="#install">התקנה</a></nav>
+</header>
+
+<section class="hero">
+  <img class="appicon" src="assets/next-os.png" alt="אייקון NEXT OS">
+  <div><span class="badge">גרסה 3.7-beta · חדש</span></div>
+  <h1>מערכת הפעלה שלמה<br><em>בטלפון שלך</em></h1>
+  <p>NEXT OS הוא לאנצ'ר שמרגיש כמו מערכת הפעלה נפרדת: מסך בית חדש, הגדרות מלאות בעברית בתוך הלאנצ'ר עצמו, מרכז התראות משלו ועדכונים מתוך האפליקציה — בלי רוט.</p>
+  <div class="btns">
+    <a class="btn main" href="downloads/next-os.apk">הורדת NEXT OS 3.7-beta</a>
+    <a class="btn ghost" href="./">כל אפליקציות Zix</a>
+  </div>
+  <div class="meta">גרסה 3.7-beta · כ־35MB · אנדרואיד<br>אחרי ההתקנה בוחרים את NEXT OS כמסך הבית, וזהו — הטלפון מקבל פנים חדשות.</div>
+  <figure class="promo">
+    <video src="assets/next-os-promo.mp4" poster="assets/next-os-promo-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+    <figcaption>סרטון הפרסומת של NEXT OS</figcaption>
+  </figure>
+</section>
+
+<section class="shots" aria-label="המחשות מהממשק">
+  <figure><img src="assets/next-os-home.png" alt="המחשת מסך הבית של NEXT OS"><figcaption>מסך בית חדש ומסודר<br>(המחשה)</figcaption></figure>
+  <figure><img src="assets/next-os-settings.png" alt="המחשת הגדרות NEXT OS בעברית"><figcaption>הגדרות בעברית בתוך הלאנצ'ר<br>(המחשה)</figcaption></figure>
+  <figure><img src="assets/next-os-wifi.png" alt="המחשת מסך Wi-Fi ב-NEXT OS"><figcaption>Wi-Fi אמיתי: מתג, סריקה וחיבור<br>(המחשה)</figcaption></figure>
+</section>
+
+<main class="grid" id="features">
+  <article class="card">
+    <h2>מסך בית כמו מערכת חדשה</h2>
+    <ul>
+      <li>מסך בית, מגירת אפליקציות, שעונים, טפטים ואייקונים בסגנון נקי ומסודר</li>
+      <li>מרכז בקרה והתראות של הלאנצ'ר עצמו במשיכה למטה ממסך הבית</li>
+      <li>מחוות וניווט פס בלי כפתורים, עם הרשאת Shizuku</li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <h2>הגדרות בעברית, בפנים</h2>
+    <ul>
+      <li>הגדרות מלאות בעברית בתוך הלאנצ'ר — בלי לקפוץ להגדרות המקוריות בכל לחיצה</li>
+      <li>Wi-Fi, Bluetooth, תצוגה, צליל, סוללה, אפליקציות ועוד, במסכים פנימיים באותו סגנון</li>
+      <li>חשבון Zix עם התחברות Google מהפרופיל בהגדרות</li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <h2>Wi-Fi ו־Bluetooth אמיתיים</h2>
+    <ul>
+      <li>מתג הפעלה וכיבוי אמיתי, סריקת רשתות ומכשירים וחיבור עם סיסמה במסך שלנו</li>
+      <li>עובד דרך Shizuku: מאשרים פעם אחת, ואז המתגים באמת מדליקים ומכבים</li>
+      <li>גם מצב טיסה, NFC, מיקום, מצב כהה ובהירות עם מתגים אמיתיים</li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <h2>עדכונים מתוך האפליקציה</h2>
+    <ul>
+      <li>בדיקת עדכונים באודות המכשיר, כמו בעדכון מערכת</li>
+      <li>גרסה חדשה מורדת ומותקנת מתוך הלאנצ'ר עצמו, בלי דפדפן</li>
+      <li>הודעות מהמנהל יכולות להופיע בכניסה</li>
+    </ul>
+  </article>
+
+  <article class="card" id="install">
+    <h2>איך מתקינים?</h2>
+    <ol>
+      <li>מורידים את הקובץ מהכפתור למעלה ומתקינים (מאשרים התקנה מהדפדפן אם הטלפון מבקש).</li>
+      <li>פותחים את <b>NEXT OS</b> ובוחרים אותו כ<b>מסך הבית</b> כשהטלפון שואל.</li>
+      <li>רוצים מתגי Wi-Fi ו־Bluetooth אמיתיים וניווט פס? מתקינים את <b>Shizuku</b>, מפעילים אותו ומאשרים ל־NEXT OS פעם אחת בהגדרות Zix שבתוך הלאנצ'ר.</li>
+    </ol>
+  </article>
+
+  <article class="card">
+    <h2>חשוב לדעת</h2>
+    <ul>
+      <li>זו גרסת בטא: דברים עוד משתפרים מגרסה לגרסה, והעדכונים מגיעים מתוך האפליקציה.</li>
+      <li>בלי Shizuku הלאנצ'ר עובד רגיל, אבל פעולות שהמערכת שומרת לעצמה (הדלקת Wi-Fi, ניווט פס) ייפתחו בחלון המערכת הרשמי.</li>
+      <li>משיכה מהקצה העליון של המסך עדיין מורידה את וילון ההתראות של המערכת — מרכז הלאנצ'ר יורד במשיכה מאמצע מסך הבית.</li>
+    </ul>
+  </article>
+</main>
+
+<section class="community">
+  <h2>הקהילה שלנו</h2>
+  <p>עדכונים, גרסאות חדשות ועזרה — בטיקטוק ובקבוצת הוואטסאפ.</p>
+  <div class="btns">
+    <a class="btn main" href="https://www.tiktok.com/@.zix36">טיקטוק @.zix36</a>
+    <a class="btn ghost" href="https://chat.whatsapp.com/FS8F0z5ZsE6H2jDSX2zKdE?s=cl&amp;p=a&amp;iam=2">קבוצת וואטסאפ</a>
+    <a class="btn ghost" href="./">כל אפליקציות Zix</a>
+  </div>
+</section>
+
+<footer>צוות Zix · NEXT OS מאת Zix Noam</footer>
+</div>
+</body>
+</html>
