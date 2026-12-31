@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zix NT — תוכנות Windows על אנדרואיד</title>
+<meta name="description" content="Zix NT מריץ תוכנות Windows על הטלפון: סייר הקבצים, שורת הפקודה, מנהל המשימות ועוד, בעברית ובמגע. מבוסס על PocketNT (GPLv3).">
+<link rel="icon" href="assets/zix-nt.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#07080f;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.11);--txt:#f2f4fb;--mut:#a7aec4;--acc:#6d7cff;--acc2:#9fb4ff}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden}
+.glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(700px 420px at 85% -5%,rgba(90,110,255,.22),transparent 60%),radial-gradient(650px 420px at 8% 12%,rgba(120,150,255,.12),transparent 60%),radial-gradient(800px 500px at 50% 115%,rgba(90,110,255,.10),transparent 60%)}
+.wrap{position:relative;max-width:980px;margin:0 auto;padding:28px 18px 70px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:6px 2px 20px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px}
+.logo img{width:46px;height:46px;border-radius:13px}
+.logo span{background:linear-gradient(90deg,#fff,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav a{color:var(--mut);text-decoration:none;font-size:15px;margin-inline-start:18px}
+.nav a:hover{color:#fff}
+.hero{text-align:center;padding:30px 10px 10px;animation:up .7s ease both}
+.hero img.appicon{width:104px;height:104px;border-radius:26px;box-shadow:0 16px 44px rgba(90,110,255,.5);margin-bottom:18px}
+.hero h1{font-size:clamp(36px,8vw,62px);line-height:1.12;font-weight:900}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc2),var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:clamp(16px,3.6vw,20px);margin:16px auto 0;max-width:660px;line-height:1.65}
+.badge{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#dbe2f5;font-size:13.5px;margin-bottom:16px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:24px}
+.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:16px;padding:14px 26px;border-radius:14px}
+.btn:active{transform:scale(.97)}
+.btn.main{color:#fff;background:linear-gradient(90deg,var(--acc),#5b8cff);box-shadow:0 10px 26px rgba(90,110,255,.45)}
+.btn.ghost{color:var(--txt);border:1px solid var(--line);background:rgba(255,255,255,.05)}
+.meta{color:var(--mut);font-size:13.5px;margin-top:12px;line-height:1.7}
+.promo{margin:34px auto 0;max-width:380px}
+.promo video{width:100%;border-radius:26px;border:1px solid var(--line);display:block;box-shadow:0 24px 60px rgba(0,0,0,.55);background:#07080f}
+.promo figcaption{color:var(--mut);font-size:13px;text-align:center;margin-top:10px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:34px}
+.shots figure{text-align:center}
+.shots img{width:100%;max-width:260px;border-radius:22px;border:1px solid var(--line)}
+.shots figcaption{color:var(--mut);font-size:13.5px;margin-top:10px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:34px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;backdrop-filter:blur(14px)}
+.card h2{font-size:22px;margin-bottom:12px}
+.card p,.card li{color:var(--mut);line-height:1.75;font-size:15.5px}
+.card ul,.card ol{margin:0 20px 0 0}
+.card b{color:var(--txt)}
+.community{margin-top:40px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px 20px}
+.community h2{font-size:24px;margin-bottom:8px}
+.community p{color:var(--mut)}
+footer{text-align:center;color:#6b7290;font-size:13.5px;margin-top:42px;line-height:1.8}
+footer a{color:#8b93b3}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(max-width:560px){.nav{display:none}.btn{flex:1;text-align:center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.card a{color:var(--acc2);text-decoration:none;border-bottom:1px solid rgba(159,180,255,.35)}
+.card a:hover{color:#fff}
+.shots{grid-template-columns:1fr}
+.shots img{max-width:820px;border-radius:18px}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="wrap">
+<header>
+  <div class="logo"><img src="assets/zix-nt.png" alt="Zix NT"><span>Zix NT</span></div>
+  <nav class="nav"><a href="./">כל האפליקציות</a><a href="#features">מה יש בפנים</a><a href="#install">התקנה</a></nav>
+</header>
+
+<section class="hero">
+  <img class="appicon" src="assets/zix-nt.png" alt="אייקון Zix NT">
+  <div><span class="badge">גרסה 0.5.9 · חדש</span></div>
+  <h1>תוכנות Windows<br><em>על הטלפון שלך</em></h1>
+  <p>Zix NT מריץ תוכנות Windows על אנדרואיד: סייר הקבצים, שורת הפקודה, מנהל המשימות, מפת תווים ועוד — עם תפריט התחל בעברית, מקלדת של מחשב ומגע כמו עכבר, בלי מחשב נוסף.</p>
+  <div class="btns">
+    <a class="btn main" href="https://github.com/nwmms8609-dot/zix-nt/releases/latest">הורדת Zix NT 0.5.9</a>
+    <a class="btn ghost" href="./">כל אפליקציות Zix</a>
+  </div>
+  <div class="meta">גרסה 0.5.9 · כ־7.8MB · אנדרואיד<br>צריך רישיון Windows חוקי משלכם, וההורדה הראשונה של קובצי Windows היא כמה ג'יגה.</div>
+  <figure class="promo">
+    <video src="assets/zix-nt-promo.mp4?v=1" poster="assets/zix-nt-promo-poster.jpg?v=1" autoplay muted loop playsinline preload="metadata"></video>
+    <figcaption>סרטון הפרסומת של Zix NT</figcaption>
+  </figure>
+</section>
+
+<section class="shots" aria-label="צילום מהממשק">
+  <figure><img src="assets/zix-nt-start-menu.png" alt="צילום מסך של תפריט התחל בעברית ב-Zix NT"><figcaption>תפריט התחל בעברית, על הטלפון<br>(צילום מסך אמיתי)</figcaption></figure>
+</section>
+
+<main class="grid" id="features">
+  <article class="card">
+    <h2>תפריט התחל בעברית</h2>
+    <ul>
+      <li>סייר הקבצים, שורת הפקודה, מנהל המשימות ומפת התווים — עם שמות בעברית</li>
+      <li>חיפוש בתוך התפריט, רשימת אפליקציות, הפעלה מחדש וכיבוי</li>
+      <li>כפתור "הגדרות Windows" שפותח את לוח הבקרה</li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <h2>מקלדת ועכבר של מחשב</h2>
+    <ul>
+      <li>מקלדת מלאה עם כל המקשים, ומגע שעובד כמו עכבר</li>
+      <li>גרירת חלונות, שינוי גודל וסידור על המסך</li>
+      <li>הכל במסך מלא, בלי צורך בעכבר או במקלדת חיצוניים</li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <h2>עדכונים מתוך האפליקציה</h2>
+    <ul>
+      <li>הגרסה בודקת עדכון לבד, מורידה ומתקינה ישר מעל</li>
+      <li>בלי למחוק את האפליקציה ובלי לאבד את מה שכבר הורדתם</li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <h2>קוד פתוח, כמו שצריך</h2>
+    <ul>
+      <li>מבוסס על <b>PocketNT</b> של everettjf, ברישיון <b>GPLv3</b></li>
+      <li>קוד המקור של Zix NT פתוח וזמין ב־<a href="https://github.com/nwmms8609-dot/zix-nt">github.com/nwmms8609-dot/zix-nt</a></li>
+      <li>כל גרסה שמתפרסמת מגיעה עם קוד המקור שלה</li>
+    </ul>
+  </article>
+
+  <article class="card" id="install">
+    <h2>איך מתקינים?</h2>
+    <ol>
+      <li>מורידים את הקובץ מהכפתור למעלה ומתקינים (מאשרים התקנה מהדפדפן אם הטלפון מבקש).</li>
+      <li>פותחים את <b>Zix NT</b>. בפעם הראשונה הוא מוריד קובצי מערכת של Windows — הורדה של כמה ג'יגה, אז עשו אותה על Wi-Fi עם מקום פנוי.</li>
+      <li>צריך <b>רישיון Windows חוקי</b> משלכם. Windows לא נכלל באפליקציה.</li>
+      <li>מכאן פותחים תוכניות מהתפריט ומתחילים לעבוד.</li>
+    </ol>
+  </article>
+
+  <article class="card">
+    <h2>חשוב לדעת</h2>
+    <ul>
+      <li><b>צריך רישיון Windows חוקי.</b> Windows לא נכלל ולא מסופק עם האפליקציה.</li>
+      <li><b>ההורדה הראשונה גדולה</b> — כמה ג'יגה של קובצי Windows, וצריך מקום פנוי בטלפון.</li>
+      <li><b>לא כל תוכנית תעבוד.</b> זאת לא מערכת הפעלה מלאה ולא מכונה וירטואלית: תוכניות מורצות ישירות על אנדרואיד, ותוכניות שדורשות רכיבים שאין באנדרואיד לא יעלו.</li>
+      <li>האפליקציה לא רשמית ואינה קשורה למיקרוסופט. מבוסס על PocketNT (GPLv3).</li>
+    </ul>
+  </article>
+</main>
+
+<section class="community">
+  <h2>הקהילה שלנו</h2>
+  <p>עדכונים, גרסאות חדשות ועזרה — בטיקטוק ובקבוצת הוואטסאפ.</p>
+  <div class="btns">
+    <a class="btn main" href="https://www.tiktok.com/@.zix36">טיקטוק @.zix36</a>
+    <a class="btn ghost" href="https://chat.whatsapp.com/FS8F0z5ZsE6H2jDSX2zKdE?s=cl&amp;p=a&amp;iam=2">קבוצת וואטסאפ</a>
+    <a class="btn ghost" href="./">כל אפליקציות Zix</a>
+  </div>
+</section>
+
+<footer>צוות Zix · Zix NT מאת Zix Noam<br>מבוסס על PocketNT (GPLv3) · <a href="https://github.com/nwmms8609-dot/zix-nt">קוד המקור</a></footer>
+</div>
+</body>
+</html>
