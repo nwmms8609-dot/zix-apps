@@ -1,5 +1,5 @@
 {
-  "versionCode": 19,
+  "versionCode": 20,
   "url": "https://nwmms8609-dot.github.io/zix-apps/downloads/apk-zix.apk",
-  "notes": "גרסה 4.0: מסך הבנייה הוא עכשיו צ'אט, וכל אפליקציה נשמרת כפרויקט שאפשר לחזור ולשנות."
+  "notes": "גרסה 4.1: תיקון לאפליקציות שיצאו מתות (כפתורים, גלילה ומסך מלא)."
 }
