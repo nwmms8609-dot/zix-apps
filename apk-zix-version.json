@@ -1,5 +1,5 @@
 {
-  "versionCode": 17,
+  "versionCode": 18,
   "url": "https://nwmms8609-dot.github.io/zix-apps/downloads/apk-zix.apk",
-  "notes": "גרסה 3.0: אפשר להשתמש במפתח OpenRouter (בהגדרות, מתג Gemini / OpenRouter), וסמל הקופסה במסכי הפתיחה וההרשמה."
+  "notes": "גרסה 3.1: תוקן המעבר בין Gemini ל-OpenRouter בהגדרות."
 }
