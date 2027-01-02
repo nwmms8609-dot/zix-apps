@@ -335,7 +335,7 @@ function renderSources(traffic) {
       '<td class="num">' + fmt(t.value) + '</td><td class="num">' + fmt(t.extra) + '</td></tr>';
   }).join("");
 
-  return { total: total, totalDownloads: totalDownloads, tagTotal: tagTotal, tagDl: tagDl, src: src };
+  return { total: total, totalDownloads: totalDownloads, tagTotal: tagTotal, tagDl: tagDl, src: src, list: list };
 }
 
 function renderWhen(traffic) {
@@ -387,23 +387,20 @@ function renderWhen(traffic) {
   return { hourTotals: hourTotals, dayTotals: dayTotals, total: total };
 }
 
-function renderBucket(id, data, labels, total) {
+function renderBucket(id, data, labels) {
   var list = Object.keys(labels).map(function (k) {
     return { label: labels[k], value: num(data && data[k] && data[k].visits) };
   }).filter(function (r) { return r.value > 0; })
     .sort(function (a, b) { return b.value - a.value; });
+  var total = list.reduce(function (s, r) { return s + r.value; }, 0);
   $(id).innerHTML = rowsHtml(list, total, true);
   return list;
 }
 
 function renderInsight(srcInfo, whenInfo, areaList) {
   var parts = [];
-  var top = null;
-  Object.keys(SRC_LABELS).forEach(function (k) {
-    var v = num(srcInfo.src[k] && srcInfo.src[k].visits);
-    if (!top || v > top.v) top = { k: k, v: v };
-  });
-  if (top && top.v > 0) parts.push("המקור המוביל: <b>" + SRC_LABELS[top.k] + "</b> (" + fmt(top.v) + " ביקורים)");
+  var top = (srcInfo.list && srcInfo.list.length) ? srcInfo.list[0] : null;
+  if (top && top.value > 0) parts.push("המקור המוביל: <b>" + top.label + "</b> (" + fmt(top.value) + " ביקורים)");
   var best = 0, bestH = -1;
   whenInfo.hourTotals.forEach(function (v, h) { if (v > best) { best = v; bestH = h; } });
   if (bestH >= 0 && best > 0) parts.push("השעה החזקה: <b>" + (bestH < 10 ? "0" + bestH : bestH) + ":00–" + ((bestH + 1) % 24) + ":00</b>");
@@ -419,8 +416,8 @@ function render(stats, traffic) {
   var appInfo = renderApps(stats);
   var srcInfo = renderSources(traffic);
   var whenInfo = renderWhen(traffic);
-  var areaList = renderBucket("area-rows", traffic.area, AREA_LABELS, srcInfo.total);
-  renderBucket("net-rows", traffic.net, NET_LABELS, srcInfo.total);
+  var areaList = renderBucket("area-rows", traffic.area, AREA_LABELS);
+  renderBucket("net-rows", traffic.net, NET_LABELS);
   renderInsight(srcInfo, whenInfo, areaList);
 
   $("sum").innerHTML = [
