@@ -71,7 +71,7 @@ footer{text-align:center;color:#6b7290;font-size:13px;margin-top:38px;line-heigh
 </header>
 
 <h1>סטטיסטיקה פרטית</h1>
- <p class="sub">כניסות לעמוד ולחיצות על הורדה לכל אפליקציה באתר. המספרים נשמרים ב־Firebase, והגישה אליהם מוגבלת לחשבון הבעלים בלבד.</p>
+ <p class="sub">כניסות לעמוד ולחיצות על הורדה לכל אפליקציה, ומאיפה הגיעו המבקרים, מתי ובאיזה אזור — כדי לדעת איפה כדאי לפרסם. המספרים נשמרים ב־Firebase, והגישה אליהם מוגבלת לחשבון הבעלים בלבד.</p>
 
 <section class="card gate" id="gate">
   <h2>כניסה לבעלים בלבד</h2>
@@ -304,13 +304,11 @@ function renderSources(traffic) {
   Object.keys(SRC_LABELS).forEach(function (k) {
     var v = num(src[k] && src[k].visits);
     var d = num(src[k] && src[k].downloads);
-    if (!v && !d) return;
     total += v;
     totalDownloads += d;
+    if (!v && !d) return;
     list.push({ label: SRC_LABELS[k], value: v, extra: d });
   });
-  list.sort(function (a, b) { return b.value - a.value; });
-  $("src-rows").innerHTML = rowsHtml(list, total, true);
 
   var tags = [];
   var tagTotal = 0;
@@ -320,8 +318,13 @@ function renderSources(traffic) {
     var d = num(src[t[1]] && src[t[1]].downloads);
     tagTotal += v;
     tagDl += d;
+    total += v;
+    totalDownloads += d;
+    if (v || d) list.push({ label: t[2] + " (קישור מתויג)", value: v, extra: d });
     tags.push({ label: t[2], value: v, extra: d, tag: t[0] });
   });
+  list.sort(function (a, b) { return b.value - a.value; });
+  $("src-rows").innerHTML = rowsHtml(list, total, true);
   tags.sort(function (a, b) { return b.value - a.value; });
   var base = baseUrl();
   $("tag-rows").innerHTML = tags.map(function (t) {
