@@ -57,7 +57,7 @@ footer{text-align:center;color:#6b7290;font-size:13px;margin-top:38px;line-heigh
 .insight{font-size:15px;line-height:1.9}
 .insight b{color:#fff}
 .insight .pill{display:inline-block;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:5px 12px;margin:3px 0;font-size:14px}
-.lnk{color:var(--acc2);text-decoration:none;font-size:12.5px;direction:ltr;display:inline-block;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+.lnk{color:var(--acc2);text-decoration:none;font-size:12.5px;direction:ltr;display:inline-block;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
 .copy{font:inherit;font-size:12px;font-weight:700;color:var(--txt);background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:9px;padding:5px 9px;cursor:pointer;margin-inline-start:6px}
 .copy:active{transform:scale(.97)}
 @media(max-width:560px){th,td{padding:10px 6px;font-size:14px}.card{padding:18px}}
@@ -329,8 +329,9 @@ function renderSources(traffic) {
   var base = baseUrl();
   $("tag-rows").innerHTML = tags.map(function (t) {
     var url = base + "?s=" + t.tag;
+    var shown = location.pathname.replace(/[^/]*$/, "") + "?s=" + t.tag;
     return '<tr><td class="name">' + t.label + '</td>' +
-      '<td><a class="lnk" href="' + url + '" target="_blank" rel="noopener">' + url.replace(/^https?:\/\//, "") + '</a>' +
+      '<td><a class="lnk" href="' + url + '" target="_blank" rel="noopener" title="' + url + '">' + shown + '</a>' +
       '<button class="copy" type="button" data-url="' + url + '">העתקה</button></td>' +
       '<td class="num">' + fmt(t.value) + '</td><td class="num">' + fmt(t.extra) + '</td></tr>';
   }).join("");
