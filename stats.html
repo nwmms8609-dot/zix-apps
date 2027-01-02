@@ -46,6 +46,20 @@ tr:last-child td{border-bottom:0}
 .foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:18px;color:var(--mut);font-size:13.5px}
 footer{text-align:center;color:#6b7290;font-size:13px;margin-top:38px;line-height:1.8}
 .hide{display:none!important}
+.hint{color:var(--mut);font-size:13.5px;line-height:1.65;margin:0 2px 10px}
+.heat{overflow-x:auto;direction:ltr;padding-bottom:4px}
+.heat table{border-collapse:separate;border-spacing:3px;width:auto}
+.heat th,.heat td{padding:0;border:0}
+.heat th{color:var(--mut);font-weight:600;font-size:10.5px;min-width:18px;text-align:center}
+.heat td.c{width:20px;height:22px;border-radius:5px;background:rgba(255,255,255,.045)}
+.heat td.day{color:var(--mut);font-size:12px;font-weight:800;padding-right:8px;white-space:nowrap;text-align:right;direction:rtl}
+.legend{color:var(--mut);font-size:12.5px;margin-top:12px;line-height:1.7}
+.insight{font-size:15px;line-height:1.9}
+.insight b{color:#fff}
+.insight .pill{display:inline-block;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:5px 12px;margin:3px 0;font-size:14px}
+.lnk{color:var(--acc2);text-decoration:none;font-size:12.5px;direction:ltr;display:inline-block;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+.copy{font:inherit;font-size:12px;font-weight:700;color:var(--txt);background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:9px;padding:5px 9px;cursor:pointer;margin-inline-start:6px}
+.copy:active{transform:scale(.97)}
 @media(max-width:560px){th,td{padding:10px 6px;font-size:14px}.card{padding:18px}}
 </style>
 </head>
@@ -94,14 +108,62 @@ footer{text-align:center;color:#6b7290;font-size:13px;margin-top:38px;line-heigh
     <h2 class="sec">עמודים נוספים</h2>
     <div class="card" style="padding:10px 16px">
       <table>
-         <thead><tr><th>עמוד</th><th>כניסות לעמוד</th></tr></thead>
+        <thead><tr><th>עמוד</th><th>כניסות לעמוד</th></tr></thead>
         <tbody id="extra"></tbody>
       </table>
     </div>
   </div>
+
+  <div id="insight-wrap" class="hide">
+    <h2 class="sec">בקצרה</h2>
+    <div class="card insight" id="insight"></div>
+  </div>
+
+  <h2 class="sec">מאיפה הגיעו הביקורים</h2>
+  <p class="hint">ביקור = כניסה אחת לאתר, לא כל עמוד מחדש. לחיצות ההורדה מיוחסות לאותו מקור שממנו נכנסו.</p>
+  <div class="card" style="padding:10px 16px">
+    <table>
+      <thead><tr><th>מקור</th><th>ביקורים</th><th>לחיצות הורדה</th><th>אחוז מהביקורים</th></tr></thead>
+      <tbody id="src-rows"></tbody>
+    </table>
+  </div>
+
+  <h2 class="sec">קישורים מתויגים — מה להפיץ ואיפה</h2>
+  <p class="hint">כל קישור נושא תג משלו, כך שאפשר לדעת בדיוק מאיזה מקום הגיעו גם כשוואטסאפ או טיקטוק מסתירים את המקור. אותה תגית עובדת גם על עמודים אחרים: מוסיפים ?s=... לכתובת.</p>
+  <div class="card" style="padding:10px 16px">
+    <table>
+      <thead><tr><th>מקום</th><th>קישור</th><th>ביקורים</th><th>הורדות</th></tr></thead>
+      <tbody id="tag-rows"></tbody>
+    </table>
+  </div>
+
+  <h2 class="sec">מתי נכנסים</h2>
+  <p class="hint">לפי שעון ישראל. כל תא הוא מספר הביקורים באותה שעה באותו יום.</p>
+  <div class="card">
+    <div class="heat" id="heat"></div>
+    <div class="legend" id="heat-legend"></div>
+  </div>
+
+  <h2 class="sec">אזור משוער</h2>
+  <p class="hint">אזור כללי לפי רשת האינטרנט של המבקר. לא נשמר מיקום מדויק ולא כתובת IP.</p>
+  <div class="card" style="padding:10px 16px">
+    <table>
+      <thead><tr><th>אזור</th><th>ביקורים</th><th>אחוז</th></tr></thead>
+      <tbody id="area-rows"></tbody>
+    </table>
+  </div>
+
+  <h2 class="sec">רשת / ספק אינטרנט</h2>
+  <p class="hint">סלקום, פרטנר, בזק וכדומה — אותו מקור מידע כמו האזור, מצטבר בלבד.</p>
+  <div class="card" style="padding:10px 16px">
+    <table>
+      <thead><tr><th>רשת</th><th>ביקורים</th><th>אחוז</th></tr></thead>
+      <tbody id="net-rows"></tbody>
+    </table>
+  </div>
 </section>
 
-<footer>הספירה התחילה ב־2 בינואר 2027. אין שמירה של מידע אישי על מבקרים — רק מונים מצטברים.</footer>
+<footer>הספירה התחילה ב־2 בינואר 2027. אין שמירה של מידע אישי על מבקרים — רק מונים מצטברים: מקור, שעה ואזור כללי. בלי כתובות IP, בלי קובצי Cookie ובלי רשומה לכל מבקר.</footer>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
@@ -147,50 +209,225 @@ function read(data, key, field) {
   var node = data && data[key];
   return node ? num(node[field]) : 0;
 }
+function pct(part, total) {
+  if (!total) return "—";
+  return Math.round((part / total) * 100) + "%";
+}
 
-function render(data) {
-  data = data || {};
+var SRC_LABELS = {
+  whatsapp: "וואטסאפ", tiktok: "טיקטוק", instagram: "אינסטגרם", facebook: "פייסבוק",
+  google: "חיפוש גוגל", youtube: "יוטיוב", telegram: "טלגרם", twitter: "X (טוויטר)",
+  direct: "ישיר — בלי מקור", internal: "מעבר בתוך האתר", other: "אחר"
+};
+var TAGS = [
+  ["wa-status", "p_wa_status", "וואטסאפ · סטטוס"],
+  ["wa-group", "p_wa_group", "וואטסאפ · קבוצה"],
+  ["wa-dm", "p_wa_dm", "וואטסאפ · הודעה פרטית"],
+  ["tt-bio", "p_tt_bio", "טיקטוק · ביוגרפיה"],
+  ["tt-video", "p_tt_video", "טיקטוק · תיאור סרטון"],
+  ["ig-bio", "p_ig_bio", "אינסטגרם · ביוגרפיה"],
+  ["ig-story", "p_ig_story", "אינסטגרם · סטורי"],
+  ["tg", "p_tg_channel", "טלגרם · ערוץ"],
+  ["fb", "p_fb_group", "פייסבוק · קבוצה"],
+  ["yt", "p_yt_desc", "יוטיוב · תיאור סרטון"]
+];
+var AREA_LABELS = {
+  telaviv: "תל אביב והסביבה", center: "מרכז והשרון", haifa: "חיפה והקריות",
+  north: "צפון", jerusalem: "ירושלים", south: "דרום",
+  judea: "יהודה ושומרון", abroad: "מחוץ לישראל", unknown: "לא ידוע"
+};
+var NET_LABELS = {
+  cellcom: "סלקום", partner: "פרטנר", pelephone: "פלאפון", hot: "HOT",
+  bezeq: "בזק / בזק בינלאומי", golan: "גולן טלקום", yes: "yes",
+  xfone: "ווי-קום / 012", other: "רשת אחרת", unknown: "לא ידוע"
+};
+var DAYS = ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת"];
+
+function baseUrl() {
+  return location.origin + location.pathname.replace(/[^/]*$/, "");
+}
+
+function rowsHtml(list, total, withBar) {
+  if (!list.length) return '<tr><td colspan="4" style="color:var(--mut)">עוד אין נתונים</td></tr>';
+  return list.map(function (r) {
+    var bar = withBar && total
+      ? '<div class="bar"><i style="width:' + Math.max(3, Math.round((r.value / total) * 100)) + '%"></i></div>'
+      : "";
+    return '<tr><td class="name">' + r.label + bar + '</td><td class="num">' + fmt(r.value) + '</td>' +
+      (r.extra === undefined ? "" : '<td class="num">' + (r.extra === null ? "—" : fmt(r.extra)) + '</td>') +
+      '<td class="num">' + pct(r.value, total) + '</td></tr>';
+  }).join("");
+}
+
+function renderApps(stats) {
   var rows = [];
   var totalDownloads = 0;
   var known = { index: true };
   APPS.forEach(function (a) {
     if (a.page) known[a.page] = true;
     if (a.apk) known[a.apk] = true;
-    var views = read(data, a.page, "visits");
-    var dls = read(data, a.apk, "downloads");
+    var views = read(stats, a.page, "visits");
+    var dls = read(stats, a.apk, "downloads");
     totalDownloads += dls;
     rows.push({ name: a.name, views: views, dls: dls });
   });
-  var siteViews = read(data, "index", "visits");
-
-  $("sum").innerHTML = [
-    ["כניסות לעמוד", fmt(siteViews)],
-    ["סה״כ לחיצות על הורדה", fmt(totalDownloads)],
-    ["אפליקציות במעקב", fmt(APPS.length)]
-  ].map(function (s) {
-    return '<div class="stat"><b>' + s[1] + '</b><span>' + s[0] + "</span></div>";
-  }).join("");
+  var siteViews = read(stats, "index", "visits");
 
   var max = rows.reduce(function (m, r) { return Math.max(m, r.dls); }, 1);
   $("rows").innerHTML = rows.map(function (r) {
     return '<tr><td class="name">' + r.name +
-      '<div class="bar"><i style="width:' + Math.round((r.dls / max) * 100) + '%"></i></div></td>' +
+      '<div class="bar"><i style="width:' + Math.max(3, Math.round((r.dls / max) * 100)) + '%"></i></div></td>' +
       '<td class="num">' + fmt(r.views) + '</td>' +
-      '<td class="num">' + fmt(r.dls) + '</td>' +
-      '<td class="num">' + fmt(r.dls) + "</td></tr>";
+      '<td class="num">' + fmt(r.dls) + '</td></tr>';
   }).join("");
 
-  var extras = Object.keys(data).filter(function (k) {
-    return !known[k] && data[k] && num(data[k].visits) > 0;
-  }).sort(function (a, b) { return num(data[b].visits) - num(data[a].visits); });
+  var extras = Object.keys(stats).filter(function (k) {
+    return !known[k] && stats[k] && num(stats[k].visits) > 0;
+  }).sort(function (a, b) { return num(stats[b].visits) - num(stats[a].visits); });
   if (extras.length) {
     $("extra").innerHTML = extras.map(function (k) {
-      return '<tr><td class="name">' + (PAGE_LABELS[k] || k) + '</td><td class="num">' + fmt(data[k].visits) + "</td></tr>";
+      return '<tr><td class="name">' + (PAGE_LABELS[k] || k) + '</td><td class="num">' + fmt(stats[k].visits) + '</td></tr>';
     }).join("");
     show("extra-wrap");
   } else {
     hide("extra-wrap");
   }
+
+  return { siteViews: siteViews, totalDownloads: totalDownloads };
+}
+
+function renderSources(traffic) {
+  var src = (traffic && traffic.src) || {};
+  var list = [];
+  var total = 0;
+  var totalDownloads = 0;
+  Object.keys(SRC_LABELS).forEach(function (k) {
+    var v = num(src[k] && src[k].visits);
+    var d = num(src[k] && src[k].downloads);
+    if (!v && !d) return;
+    total += v;
+    totalDownloads += d;
+    list.push({ label: SRC_LABELS[k], value: v, extra: d });
+  });
+  list.sort(function (a, b) { return b.value - a.value; });
+  $("src-rows").innerHTML = rowsHtml(list, total, true);
+
+  var tags = [];
+  var tagTotal = 0;
+  var tagDl = 0;
+  TAGS.forEach(function (t) {
+    var v = num(src[t[1]] && src[t[1]].visits);
+    var d = num(src[t[1]] && src[t[1]].downloads);
+    tagTotal += v;
+    tagDl += d;
+    tags.push({ label: t[2], value: v, extra: d, tag: t[0] });
+  });
+  tags.sort(function (a, b) { return b.value - a.value; });
+  var base = baseUrl();
+  $("tag-rows").innerHTML = tags.map(function (t) {
+    var url = base + "?s=" + t.tag;
+    return '<tr><td class="name">' + t.label + '</td>' +
+      '<td><a class="lnk" href="' + url + '" target="_blank" rel="noopener">' + url.replace(/^https?:\/\//, "") + '</a>' +
+      '<button class="copy" type="button" data-url="' + url + '">העתקה</button></td>' +
+      '<td class="num">' + fmt(t.value) + '</td><td class="num">' + fmt(t.extra) + '</td></tr>';
+  }).join("");
+
+  return { total: total, totalDownloads: totalDownloads, tagTotal: tagTotal, tagDl: tagDl, src: src };
+}
+
+function renderWhen(traffic) {
+  var when = (traffic && traffic.when) || {};
+  var hourTotals = new Array(24).fill(0);
+  var dayTotals = new Array(7).fill(0);
+  var max = 0;
+  var i, h, v;
+  for (i = 0; i < 7; i++) {
+    for (h = 0; h < 24; h++) {
+      v = num(when[i] && when[i][h] && when[i][h].visits);
+      hourTotals[h] += v;
+      dayTotals[i] += v;
+      if (v > max) max = v;
+    }
+  }
+
+  var html = '<table><tr><th></th>';
+  for (h = 0; h < 24; h++) html += '<th>' + (h < 10 ? "0" + h : h) + '</th>';
+  html += '</tr>';
+  for (i = 0; i < 7; i++) {
+    html += '<tr><td class="day">' + DAYS[i] + '</td>';
+    for (h = 0; h < 24; h++) {
+      v = num(when[i] && when[i][h] && when[i][h].visits);
+      var a = max ? (v / max) : 0;
+      var bg = v ? 'rgba(109,124,255,' + (0.18 + 0.82 * a).toFixed(2) + ')' : 'rgba(255,255,255,.045)';
+      html += '<td class="c" style="background:' + bg + '" title="' + DAYS[i] + " " + (h < 10 ? "0" + h : h) +
+        ':00 — ' + fmt(v) + ' ביקורים"></td>';
+    }
+    html += '</tr>';
+  }
+  html += '</table>';
+  $("heat").innerHTML = html;
+
+  var total = hourTotals.reduce(function (s, x) { return s + x; }, 0);
+  if (!total) {
+    $("heat-legend").textContent = "עוד אין נתונים על שעות.";
+  } else {
+    var topHours = hourTotals.map(function (v, h) { return { h: h, v: v }; })
+      .sort(function (a, b) { return b.v - a.v; }).slice(0, 3)
+      .filter(function (x) { return x.v > 0; })
+      .map(function (x) { return (x.h < 10 ? "0" + x.h : x.h) + ":00–" + ((x.h + 1) % 24 < 10 ? "0" + ((x.h + 1) % 24) : ((x.h + 1) % 24)) + ":00 (" + fmt(x.v) + ")"; });
+    var topDay = dayTotals.map(function (v, d) { return { d: d, v: v }; })
+      .sort(function (a, b) { return b.v - a.v; })[0];
+    $("heat-legend").innerHTML = "השעות החזקות: <b>" + topHours.join(", ") + "</b>" +
+      (topDay && topDay.v ? " · היום החזק: <b>" + DAYS[topDay.d] + "</b> (" + fmt(topDay.v) + " ביקורים)" : "");
+  }
+
+  return { hourTotals: hourTotals, dayTotals: dayTotals, total: total };
+}
+
+function renderBucket(id, data, labels, total) {
+  var list = Object.keys(labels).map(function (k) {
+    return { label: labels[k], value: num(data && data[k] && data[k].visits) };
+  }).filter(function (r) { return r.value > 0; })
+    .sort(function (a, b) { return b.value - a.value; });
+  $(id).innerHTML = rowsHtml(list, total, true);
+  return list;
+}
+
+function renderInsight(srcInfo, whenInfo, areaList) {
+  var parts = [];
+  var top = null;
+  Object.keys(SRC_LABELS).forEach(function (k) {
+    var v = num(srcInfo.src[k] && srcInfo.src[k].visits);
+    if (!top || v > top.v) top = { k: k, v: v };
+  });
+  if (top && top.v > 0) parts.push("המקור המוביל: <b>" + SRC_LABELS[top.k] + "</b> (" + fmt(top.v) + " ביקורים)");
+  var best = 0, bestH = -1;
+  whenInfo.hourTotals.forEach(function (v, h) { if (v > best) { best = v; bestH = h; } });
+  if (bestH >= 0 && best > 0) parts.push("השעה החזקה: <b>" + (bestH < 10 ? "0" + bestH : bestH) + ":00–" + ((bestH + 1) % 24) + ":00</b>");
+  if (areaList && areaList.length) parts.push("האזור המוביל: <b>" + areaList[0].label + "</b> (" + fmt(areaList[0].value) + ")");
+  if (!parts.length) { hide("insight-wrap"); return; }
+  $("insight").innerHTML = parts.map(function (p) { return '<div><span class="pill">' + p + '</span></div>'; }).join("");
+  show("insight-wrap");
+}
+
+function render(stats, traffic) {
+  stats = stats || {};
+  traffic = traffic || {};
+  var appInfo = renderApps(stats);
+  var srcInfo = renderSources(traffic);
+  var whenInfo = renderWhen(traffic);
+  var areaList = renderBucket("area-rows", traffic.area, AREA_LABELS, srcInfo.total);
+  renderBucket("net-rows", traffic.net, NET_LABELS, srcInfo.total);
+  renderInsight(srcInfo, whenInfo, areaList);
+
+  $("sum").innerHTML = [
+    ["כניסות לעמוד הבית", fmt(appInfo.siteViews)],
+    ["ביקורים מכל המקורות", fmt(srcInfo.total)],
+    ["סה״כ לחיצות הורדה", fmt(appInfo.totalDownloads)],
+    ["אפליקציות במעקב", fmt(APPS.length)]
+  ].map(function (s) {
+    return '<div class="stat"><b>' + s[1] + '</b><span>' + s[0] + '</span></div>';
+  }).join("");
 
   var now = new Date();
   $("updated").textContent = "עודכן " + now.toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit" }) +
@@ -199,13 +436,45 @@ function render(data) {
 
 function load() {
   $("updated").textContent = "טוען…";
-  db.ref("stats").once("value").then(function (snap) {
-    render(snap.val());
+  Promise.all([
+    db.ref("stats").once("value"),
+    db.ref("traffic").once("value").catch(function () { return { val: function () { return null; } }; })
+  ]).then(function (snaps) {
+    render(snaps[0].val(), snaps[1].val());
   }).catch(function (err) {
     $("updated").textContent = "שגיאה בטעינת הנתונים";
     console.error(err);
   });
 }
+
+document.addEventListener("click", function (ev) {
+  var b = ev.target;
+  if (!b || !b.classList || !b.classList.contains("copy")) return;
+  var url = b.getAttribute("data-url");
+  if (!url) return;
+  var done = function () {
+    b.textContent = "הועתק";
+    setTimeout(function () { b.textContent = "העתקה"; }, 1600);
+  };
+  var fallback = function () {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = url;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      done();
+    } catch (e) {}
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(done, fallback);
+  } else {
+    fallback();
+  }
+});
 
 function gateMsg(text) {
   var el = $("gate-msg");
@@ -251,5 +520,3 @@ auth.onAuthStateChanged(function (user) {
 
 auth.getRedirectResult().catch(function () {});
 </script>
-</body>
-</html>
