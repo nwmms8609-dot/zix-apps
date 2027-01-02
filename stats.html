@@ -57,7 +57,7 @@ footer{text-align:center;color:#6b7290;font-size:13px;margin-top:38px;line-heigh
 </header>
 
 <h1>סטטיסטיקה פרטית</h1>
-<p class="sub">כניסות והורדות לכל אפליקציה באתר. המספרים נשמרים ב־Firebase, והגישה אליהם מוגבלת לחשבון הבעלים בלבד.</p>
+ <p class="sub">כניסות לעמוד ולחיצות על הורדה לכל אפליקציה באתר. המספרים נשמרים ב־Firebase, והגישה אליהם מוגבלת לחשבון הבעלים בלבד.</p>
 
 <section class="card gate" id="gate">
   <h2>כניסה לבעלים בלבד</h2>
@@ -86,7 +86,7 @@ footer{text-align:center;color:#6b7290;font-size:13px;margin-top:38px;line-heigh
   <h2 class="sec">אפליקציות</h2>
   <div class="card" style="padding:10px 16px">
     <table>
-      <thead><tr><th>אפליקציה</th><th>כניסות לעמוד</th><th>הורדות</th><th>סה״כ</th></tr></thead>
+     <thead><tr><th>אפליקציה</th><th>כניסות לעמוד</th><th>לחיצות על הורדה</th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
   </div>
@@ -94,7 +94,7 @@ footer{text-align:center;color:#6b7290;font-size:13px;margin-top:38px;line-heigh
     <h2 class="sec">עמודים נוספים</h2>
     <div class="card" style="padding:10px 16px">
       <table>
-        <thead><tr><th>עמוד</th><th>כניסות</th></tr></thead>
+         <thead><tr><th>עמוד</th><th>כניסות לעמוד</th></tr></thead>
         <tbody id="extra"></tbody>
       </table>
     </div>
@@ -159,25 +159,25 @@ function render(data) {
     var views = read(data, a.page, "visits");
     var dls = read(data, a.apk, "downloads");
     totalDownloads += dls;
-    rows.push({ name: a.name, views: views, dls: dls, total: views + dls });
+    rows.push({ name: a.name, views: views, dls: dls });
   });
   var siteViews = read(data, "index", "visits");
 
   $("sum").innerHTML = [
-    ["כניסות לאתר", fmt(siteViews)],
-    ["סה״כ הורדות", fmt(totalDownloads)],
+    ["כניסות לעמוד", fmt(siteViews)],
+    ["סה״כ לחיצות על הורדה", fmt(totalDownloads)],
     ["אפליקציות במעקב", fmt(APPS.length)]
   ].map(function (s) {
     return '<div class="stat"><b>' + s[1] + '</b><span>' + s[0] + "</span></div>";
   }).join("");
 
-  var max = rows.reduce(function (m, r) { return Math.max(m, r.total); }, 1);
+  var max = rows.reduce(function (m, r) { return Math.max(m, r.dls); }, 1);
   $("rows").innerHTML = rows.map(function (r) {
     return '<tr><td class="name">' + r.name +
-      '<div class="bar"><i style="width:' + Math.round((r.total / max) * 100) + '%"></i></div></td>' +
+      '<div class="bar"><i style="width:' + Math.round((r.dls / max) * 100) + '%"></i></div></td>' +
       '<td class="num">' + fmt(r.views) + '</td>' +
       '<td class="num">' + fmt(r.dls) + '</td>' +
-      '<td class="num">' + fmt(r.total) + "</td></tr>";
+      '<td class="num">' + fmt(r.dls) + "</td></tr>";
   }).join("");
 
   var extras = Object.keys(data).filter(function (k) {
