@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>סטטיסטיקה — Zix Apps</title>
+<link rel="icon" href="assets/zixgram.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#07080f;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.11);--txt:#f2f4fb;--mut:#a7aec4;--acc:#6d7cff;--acc2:#9fb4ff}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden}
+.glow{position:fixed;inset:0;pointer-events:none;background:
+ radial-gradient(700px 420px at 85% -5%,rgba(90,110,255,.22),transparent 60%),
+ radial-gradient(650px 420px at 8% 12%,rgba(120,150,255,.12),transparent 60%),
+ radial-gradient(800px 500px at 50% 115%,rgba(90,110,255,.10),transparent 60%)}
+.wrap{position:relative;max-width:900px;margin:0 auto;padding:28px 18px 70px}
+header{display:flex;align-items:center;gap:12px;padding:6px 2px 22px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:21px;letter-spacing:.3px;text-decoration:none;color:inherit}
+.logo img{width:44px;height:44px;border-radius:13px;box-shadow:0 8px 26px rgba(124,92,255,.45)}
+.logo span{background:linear-gradient(90deg,#fff,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-size:clamp(26px,5vw,36px);font-weight:900;line-height:1.2;margin-bottom:8px}
+.sub{color:var(--mut);font-size:15.5px;line-height:1.6}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;backdrop-filter:blur(14px);margin-top:20px}
+.gate{text-align:center;padding:34px 22px}
+.gate h2{font-size:22px;font-weight:800;margin-bottom:10px}
+.gate p{color:var(--mut);line-height:1.7;margin-bottom:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font:inherit;font-weight:700;font-size:15px;padding:13px 22px;border-radius:14px;border:0;cursor:pointer;color:#fff;background:linear-gradient(90deg,var(--acc),#5b8cff);box-shadow:0 10px 26px rgba(124,92,255,.4)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{color:var(--txt);border:1px solid var(--line);background:rgba(255,255,255,.05);box-shadow:none}
+.msg{margin-top:16px;color:#ff9db1;font-size:14.5px;line-height:1.6;display:none}
+.msg.show{display:block}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:4px}
+.stat{background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:18px;padding:18px}
+.stat b{display:block;font-size:30px;font-weight:900;letter-spacing:.5px}
+.stat span{display:block;color:var(--mut);font-size:13.5px;margin-top:4px}
+h2.sec{font-size:18px;font-weight:800;margin:26px 0 12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:right;padding:12px 10px;border-bottom:1px solid rgba(255,255,255,.07)}
+th{color:var(--mut);font-weight:700;font-size:13.5px;white-space:nowrap}
+td.num{font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap}
+td.name{font-weight:700}
+tr:last-child td{border-bottom:0}
+.bar{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc));border-radius:99px}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:18px;color:var(--mut);font-size:13.5px}
+footer{text-align:center;color:#6b7290;font-size:13px;margin-top:38px;line-height:1.8}
+.hide{display:none!important}
+@media(max-width:560px){th,td{padding:10px 6px;font-size:14px}.card{padding:18px}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="wrap">
+<header>
+  <a class="logo" href="index.html"><img src="assets/zixgram.png" alt="Zix"><span>Zix Apps</span></a>
+</header>
+
+<h1>סטטיסטיקה פרטית</h1>
+<p class="sub">כניסות והורדות לכל אפליקציה באתר. המספרים נשמרים ב־Firebase, והגישה אליהם מוגבלת לחשבון הבעלים בלבד.</p>
+
+<section class="card gate" id="gate">
+  <h2>כניסה לבעלים בלבד</h2>
+  <p>כדי לראות את המספרים צריך להתחבר עם חשבון הגוגל של האתר.</p>
+  <button class="btn" id="signin" type="button">התחברות עם Google</button>
+  <div class="msg" id="gate-msg"></div>
+</section>
+
+<section class="card hide" id="denied">
+  <h2>הדף הזה פרטי</h2>
+  <p class="sub" id="denied-text"></p>
+  <div style="margin-top:16px"><button class="btn ghost" id="signout1" type="button">התחלף חשבון</button></div>
+</section>
+
+<section class="hide" id="dash">
+  <div class="card">
+    <div class="sum" id="sum"></div>
+    <div class="foot">
+      <span id="updated">טוען…</span>
+      <span>
+        <button class="btn ghost" id="refresh" type="button" style="padding:9px 16px;font-size:14px">רענון</button>
+        <button class="btn ghost" id="signout2" type="button" style="padding:9px 16px;font-size:14px">התנתקות</button>
+      </span>
+    </div>
+  </div>
+  <h2 class="sec">אפליקציות</h2>
+  <div class="card" style="padding:10px 16px">
+    <table>
+      <thead><tr><th>אפליקציה</th><th>כניסות לעמוד</th><th>הורדות</th><th>סה״כ</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <div id="extra-wrap" class="hide">
+    <h2 class="sec">עמודים נוספים</h2>
+    <div class="card" style="padding:10px 16px">
+      <table>
+        <thead><tr><th>עמוד</th><th>כניסות</th></tr></thead>
+        <tbody id="extra"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>הספירה התחילה ב־2 בינואר 2027. אין שמירה של מידע אישי על מבקרים — רק מונים מצטברים.</footer>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
+<script>
+var OWNER = "nwmms8609@gmail.com";
+var APPS = [
+  { name: "APK Zix · בנייה עם AI", page: "apk-zix", apk: "apk-zix" },
+  { name: "Zix NT · תוכנות Windows", page: "zix-nt", apk: "zix-nt" },
+  { name: "Zix Subs · עורך וידאו", page: "zix-subs", apk: "zix-subs" },
+  { name: "NEXT OS", page: "next-os", apk: "next-os" },
+  { name: "כביש 1 · Zix", page: null, apk: "kvish1" },
+  { name: "2ixgram", page: null, apk: "zixgram" },
+  { name: "Zix Music", page: null, apk: "zix-music" },
+  { name: "השולט והנשלט · השולט", page: null, apk: "zix-control" },
+  { name: "השולט והנשלט · הנשלט", page: null, apk: "zix-target" },
+  { name: "Zix Keyboard", page: "keyboard", apk: "zix-keyboard" },
+  { name: "Zix VM", page: "vm", apk: "zix-vm" },
+  { name: "Zix Hub · האפליקציה הראשית", page: null, apk: "zix-hub" }
+];
+var PAGE_LABELS = { guide: "מדריך", "hub-privacy": "פרטיות Zix Hub", "index-full": "עמוד הבית (גרסה מלאה)" };
+
+var app = firebase.initializeApp({
+  apiKey: "AIzaSyABtKYw5uoc656xFC8MJEYanhZ801OHDzY",
+  authDomain: "zix-nt.firebaseapp.com",
+  databaseURL: "https://zix-nt-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "zix-nt",
+  storageBucket: "zix-nt.firebasestorage.app",
+  messagingSenderId: "919857074992",
+  appId: "1:919857074992:web:579bc5dea73f248e44aef5"
+});
+var auth = firebase.auth();
+var db = firebase.database();
+
+function $(id) { return document.getElementById(id); }
+function show(id) { $(id).classList.remove("hide"); }
+function hide(id) { $(id).classList.add("hide"); }
+function num(v) { return (typeof v === "number" && isFinite(v)) ? v : 0; }
+function fmt(v) { return num(v).toLocaleString("he-IL"); }
+function read(data, key, field) {
+  if (!key) return 0;
+  var node = data && data[key];
+  return node ? num(node[field]) : 0;
+}
+
+function render(data) {
+  data = data || {};
+  var rows = [];
+  var totalDownloads = 0;
+  var known = { index: true };
+  APPS.forEach(function (a) {
+    if (a.page) known[a.page] = true;
+    if (a.apk) known[a.apk] = true;
+    var views = read(data, a.page, "visits");
+    var dls = read(data, a.apk, "downloads");
+    totalDownloads += dls;
+    rows.push({ name: a.name, views: views, dls: dls, total: views + dls });
+  });
+  var siteViews = read(data, "index", "visits");
+
+  $("sum").innerHTML = [
+    ["כניסות לאתר", fmt(siteViews)],
+    ["סה״כ הורדות", fmt(totalDownloads)],
+    ["אפליקציות במעקב", fmt(APPS.length)]
+  ].map(function (s) {
+    return '<div class="stat"><b>' + s[1] + '</b><span>' + s[0] + "</span></div>";
+  }).join("");
+
+  var max = rows.reduce(function (m, r) { return Math.max(m, r.total); }, 1);
+  $("rows").innerHTML = rows.map(function (r) {
+    return '<tr><td class="name">' + r.name +
+      '<div class="bar"><i style="width:' + Math.round((r.total / max) * 100) + '%"></i></div></td>' +
+      '<td class="num">' + fmt(r.views) + '</td>' +
+      '<td class="num">' + fmt(r.dls) + '</td>' +
+      '<td class="num">' + fmt(r.total) + "</td></tr>";
+  }).join("");
+
+  var extras = Object.keys(data).filter(function (k) {
+    return !known[k] && data[k] && num(data[k].visits) > 0;
+  }).sort(function (a, b) { return num(data[b].visits) - num(data[a].visits); });
+  if (extras.length) {
+    $("extra").innerHTML = extras.map(function (k) {
+      return '<tr><td class="name">' + (PAGE_LABELS[k] || k) + '</td><td class="num">' + fmt(data[k].visits) + "</td></tr>";
+    }).join("");
+    show("extra-wrap");
+  } else {
+    hide("extra-wrap");
+  }
+
+  var now = new Date();
+  $("updated").textContent = "עודכן " + now.toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit" }) +
+    " · " + now.toLocaleDateString("he-IL");
+}
+
+function load() {
+  $("updated").textContent = "טוען…";
+  db.ref("stats").once("value").then(function (snap) {
+    render(snap.val());
+  }).catch(function (err) {
+    $("updated").textContent = "שגיאה בטעינת הנתונים";
+    console.error(err);
+  });
+}
+
+function gateMsg(text) {
+  var el = $("gate-msg");
+  el.textContent = text;
+  el.classList.add("show");
+}
+
+function signIn() {
+  var provider = new firebase.auth.GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: "select_account" });
+  auth.signInWithPopup(provider).catch(function (err) {
+    if (err && (err.code === "auth/popup-blocked" || err.code === "auth/operation-not-supported-in-this-environment" || err.code === "auth/cancelled-popup-request")) {
+      auth.signInWithRedirect(provider).catch(function (e2) {
+        gateMsg("ההתחברות נכשלה: " + (e2 && e2.code ? e2.code : "שגיאה"));
+      });
+      return;
+    }
+    if (err && err.code === "auth/popup-closed-by-user") return;
+    gateMsg("ההתחברות נכשלה: " + (err && err.code ? err.code : "שגיאה"));
+  });
+}
+
+$("signin").addEventListener("click", signIn);
+$("refresh").addEventListener("click", load);
+["signout1", "signout2"].forEach(function (id) {
+  $(id).addEventListener("click", function () { auth.signOut(); });
+});
+
+auth.onAuthStateChanged(function (user) {
+  if (!user) {
+    show("gate"); hide("dash"); hide("denied");
+    return;
+  }
+  var ok = user.email === OWNER && (user.emailVerified !== false);
+  if (!ok) {
+    hide("gate"); hide("dash"); show("denied");
+    $("denied-text").textContent = "מחובר בתור " + (user.email || "חשבון אחר") + ". רק חשבון הבעלים יכול לראות את המספרים.";
+    return;
+  }
+  hide("gate"); hide("denied"); show("dash");
+  load();
+});
+
+auth.getRedirectResult().catch(function () {});
+</script>
+</body>
+</html>
